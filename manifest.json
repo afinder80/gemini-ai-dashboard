@@ -1,0 +1,19 @@
+{
+  "name": "Gemini AI Trading Model (PAPER_ONLY)",
+  "short_name": "Gemini AI Trade",
+  "description": "Self-updating PAPER_ONLY trading monitor with live equity graphs, P&L analytics, trade ledger, and model health alerts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
