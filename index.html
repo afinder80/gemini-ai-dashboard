@@ -2162,7 +2162,7 @@
     });
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
     }
 
     // Read-only AI Copilot grounded strictly in live DATA (works offline & on Android PWA)
