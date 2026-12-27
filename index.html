@@ -688,6 +688,84 @@
       text-align: center;
     }
     .auth-hidden { display: none !important; }
+
+    /* Multi-Asset Command Center Strip */
+    .ma-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1120px) { .ma-strip { grid-template-columns: 1fr; } }
+    .engine-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 26, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .engine-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .engine-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+    }
+    .engine-card.comm::before { background: linear-gradient(90deg, #f59e0b, #22c55e); }
+    .engine-card.crypto::before { background: linear-gradient(90deg, #a78bfa, #f43f5e); }
+    .engine-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .engine-name { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .engine-sub { font-size: 0.72rem; color: var(--muted); margin: 2px 0 0; }
+    .engine-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pill.meme-lock { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.45); }
+    .pill.exec-auto { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.42); }
+    .pill.exec-radar { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.28); }
+    .pill.watch-liq { background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .engine-bal-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .engine-bal { font-family: var(--mono); font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
+    .engine-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.1); }
+    .em-item .em-l { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); font-weight: 700; }
+    .em-item .em-v { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; margin-top: 2px; }
+    .meter-block { display: flex; flex-direction: column; gap: 4px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+    .meter-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .meter-fill.ok { background: linear-gradient(90deg, #22c55e, #38bdf8); }
+    .meter-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .meter-fill.crit { background: linear-gradient(90deg, #ef4444, #f43f5e); }
+    .meter-fill.split-inv { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .meme-box { padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.08); display: flex; flex-direction: column; gap: 5px; }
+    .meme-box-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #fecdd3; }
+    .engine-mini-list { font-size: 0.72rem; color: var(--muted); border-top: 1px solid rgba(148, 163, 184, 0.1); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .engine-mini-row { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.7rem; }
+    .section-divider { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .section-divider h3 { margin: 0; font-size: 0.92rem; font-weight: 700; color: #cbd5e1; letter-spacing: 0.01em; }
+
+    /* Deep Insight Terminal */
+    .filter-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); font-weight: 700; margin-right: 4px; align-self: center; }
+    .insight-row { cursor: pointer; }
+    .insight-row:hover { background: rgba(56, 189, 248, 0.08) !important; }
+    .insight-row.expanded { background: rgba(56, 189, 248, 0.09); }
+    .xray-row td { padding: 0 !important; background: rgba(2, 6, 23, 0.58) !important; border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important; }
+    .xray-wrap { padding: 14px 16px; }
+    .xray-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 1120px) { .xray-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .xray-grid { grid-template-columns: 1fr; } }
+    .xray-card { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+    .xray-card h4 { margin: 0; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); font-weight: 700; }
+    .xray-card p { margin: 0; font-size: 0.78rem; color: #e2e8f0; line-height: 1.42; }
+    .xray-card .xray-sub { font-size: 0.71rem; color: var(--muted); font-family: var(--mono); }
+    .conv-wrap { display: inline-flex; align-items: center; gap: 7px; }
+    .conv-bar { width: 54px; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+    .conv-fill { height: 100%; border-radius: 999px; }
+    .chev { display: inline-block; width: 14px; color: var(--dim); font-size: 0.78rem; transition: transform 0.15s ease; }
+    .insight-row.expanded .chev { transform: rotate(90deg); color: var(--cyan); }
   </style>
 </head>
 <body>
@@ -740,15 +818,22 @@
     </header>
 
     <nav class="desktop-nav" role="tablist">
-      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn active" data-tab="overview">Command Center</button>
+      <button class="tab-btn" data-tab="insights">Deep Insight</button>
       <button class="tab-btn" data-tab="pnl">P&amp;L &amp; Analytics</button>
-      <button class="tab-btn" data-tab="signals">Trades &amp; Signals</button>
+      <button class="tab-btn" data-tab="signals">US Signals</button>
       <button class="tab-btn" data-tab="ledger">Ledger</button>
       <button class="tab-btn" data-tab="health">Model Health</button>
     </nav>
 
-    <!-- TAB 1: OVERVIEW -->
+    <!-- TAB 1: MULTI-ASSET COMMAND CENTER -->
     <section class="tab-view active" id="view-overview">
+      <div class="ma-strip" id="multi-asset-strip"></div>
+
+      <div class="section-divider">
+        <h3>US Equities V4.5 — Equity Curve &amp; Session Telemetry</h3>
+        <span class="pill paper" id="us-divider-note">PAPER_ONLY • 51 Symbols</span>
+      </div>
       <div class="kpi-grid" id="overview-kpis"></div>
 
       <div class="panel">
@@ -795,7 +880,52 @@
       </div>
     </section>
 
-    <!-- TAB 2: P&L & ANALYTICS -->
+    <!-- TAB 2: SEPARATE DEEP INSIGHT TERMINAL -->
+    <section class="tab-view" id="view-insights">
+      <div class="kpi-grid" id="insights-kpis"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Deep Insight Terminal — Cross-Asset 4-Pillar X-Ray</h2>
+            <p class="panel-sub" id="insights-sub">Click any row to expand its full 4-Pillar Conviction, Signal/RS, Trap Flags &amp; Exact Trade Plan card.</p>
+          </div>
+          <div class="controls">
+            <input class="search" id="ins-search" placeholder="Search ticker, coin, sector, trap..." />
+            <select class="filter" id="ins-sort">
+              <option value="conviction">Sort: Conviction ↓</option>
+              <option value="target_wt">Sort: Target Wt ↓</option>
+              <option value="symbol">Sort: Symbol A-Z</option>
+            </select>
+            <button class="btn" id="btn-ins-all" type="button">Show All</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="ins-market-chips"></div>
+        <div class="chip-row" id="ins-verdict-chips"></div>
+
+        <div class="table-wrap" style="max-height:660px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:26px;"></th>
+                <th>Asset</th>
+                <th class="num">Price</th>
+                <th class="num">Conviction</th>
+                <th>Verdict</th>
+                <th>Signal / RS vs BM</th>
+                <th>Trap Flag</th>
+                <th class="num">Target Wt</th>
+                <th>Execution Tag</th>
+              </tr>
+            </thead>
+            <tbody id="insights-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: P&L & ANALYTICS -->
     <section class="tab-view" id="view-pnl">
       <div class="kpi-grid" id="pnl-kpis"></div>
 
@@ -1102,15 +1232,15 @@
   <nav class="mobile-nav" aria-label="Primary navigation">
     <button class="m-tab active" data-tab="overview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
-      Overview
+      Command
+    </button>
+    <button class="m-tab" data-tab="insights">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      Insight
     </button>
     <button class="m-tab" data-tab="pnl">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
       P&amp;L
-    </button>
-    <button class="m-tab" data-tab="signals">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-      Signals
     </button>
     <button class="m-tab" data-tab="ledger">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -1133,6 +1263,10 @@
     let sigSortDir = -1;
     let ledgerChip = "all";
     let ledgerShowAll = false;
+    let insMarket = "All";
+    let insVerdict = "All";
+    let insShowAll = false;
+    let insExpandedId = null;
     let deferredInstallPrompt = null;
 
     const fmtMoney = (n, signed = false) => {
@@ -1151,9 +1285,11 @@
 
     const badgeCls = (s) => {
       const k = String(s || "").toUpperCase();
-      if (["HEALTHY", "OK", "BULL", "BUY (PAPER)", "TRUE"].includes(k)) return "ok";
-      if (["DEGRADED", "WARNING", "SIDEWAYS", "REBALANCE", "HOLD"].includes(k)) return "warn";
-      if (["REVIEW_REQUIRED", "CRITICAL", "BEAR", "BEAR FILTERED", "BEAR FLATTEN", "BEAR CASH", "HALTED", "ANOMALY FILTERED", "FALSE"].includes(k)) return "crit";
+      if (["HEALTHY", "OK", "BULL", "BUY (PAPER)", "TRUE", "STRONG BUY", "BUY", "AUTO-EXECUTED", "ACTIVE_PAPER", "CLEAN", "RISK-ON"].includes(k)) return "ok";
+      if (["WATCH (ILLIQUID)"].includes(k)) return "watch-liq";
+      if (["DEGRADED", "WARNING", "SIDEWAYS", "REBALANCE", "HOLD", "CASH_PARK", "SGOV CASH PARK", "BELOW_P50_FLOOR", "THIN_REL_VOL"].includes(k)) return "warn";
+      if (["REVIEW_REQUIRED", "CRITICAL", "BEAR", "BTC BEAR", "BEAR FILTERED", "BEAR FLATTEN", "BEAR CASH", "HALTED", "ANOMALY FILTERED", "ANOMALY_FILTERED", "BEAR_FILTERED", "BELOW_100D_SMA", "HIGH_VOL", "AVOID", "FALSE"].includes(k)) return "crit";
+      if (["MEME_MODE: PAPER_ONLY", "PAPER_ONLY (MEME)"].includes(k)) return "meme-lock";
       return "indigo";
     };
 
@@ -1180,12 +1316,253 @@
     function renderAll() {
       if (!DATA) return;
       renderHeader();
+      renderMultiAssetStrip();
       renderOverview();
+      renderInsightsView();
       renderPnl();
       renderSignalsView();
       renderLedgerView();
       renderHealthView();
       renderFooter();
+    }
+
+    function renderMultiAssetStrip() {
+      const el = document.getElementById("multi-asset-strip");
+      const ma = DATA.multi_asset;
+      if (!el) return;
+      if (!ma || !Array.isArray(ma.engines) || !ma.engines.length) {
+        el.innerHTML = `<div class="panel" style="grid-column:1/-1;margin:0;color:var(--muted);">Multi-asset telemetry pending next sync.</div>`;
+        return;
+      }
+      const usMeta = ma.deep_insights_summary?.us_meta;
+      const divNote = document.getElementById("us-divider-note");
+      if (divNote && usMeta) {
+        divNote.textContent = `PAPER_ONLY • ${ma.deep_insights_summary.total_assets} Total Scanned Assets`;
+      }
+
+      el.innerHTML = ma.engines.map((e) => {
+        const cardCls = e.id === "commodities" ? "comm" : e.id === "crypto" ? "crypto" : "";
+        const ddVal = Number(e.dd_pct_for_bar ?? e.live_dd_pct ?? 0);
+        const ddLimit = Number(e.kill_switch_dd_pct || 10);
+        const ddRatio = Math.min(100, (ddVal / ddLimit) * 100);
+        const ddTone = ddRatio >= 85 ? "crit" : ddRatio >= 55 ? "warn" : "ok";
+        const btRetCls = (e.backtest_return_pct ?? 0) >= 0 ? "pos" : "neg";
+        const liveRetCls = (e.live_pnl_usd ?? 0) > 0 ? "pos" : (e.live_pnl_usd ?? 0) < 0 ? "neg" : "";
+
+        const memeBadge = e.meme_mode
+          ? `<span class="pill meme-lock">🔒 MEME_MODE: ${esc(e.meme_mode)}</span>`
+          : "";
+        const regimeBadge = `<span class="pill ${badgeCls(e.regime)}">${esc(e.regime)}</span>`;
+        const healthBadge = `<span class="pill ${badgeCls(e.health_status)}">${esc(e.health_status)}</span>`;
+
+        const memeTracker = e.meme_readiness ? (() => {
+          const mr = e.meme_readiness;
+          return `<div class="meme-box">
+            <div class="meme-box-head">
+              <span>Meme Graduation Gate (Locked)</span>
+              <span>${mr.live_closed_trades}/${mr.target_closed_trades} live • BT ${mr.backtest_closed_trades}/${mr.target_closed_trades}</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill warn" style="width:${mr.live_trades_progress_pct}%"></div></div>
+            <div style="font-size:0.68rem;color:#fda4af;">Target: ≥${mr.target_closed_trades} closed trades &amp; PF ≥${mr.target_pf.toFixed(2)} | Live PF: ${mr.live_pf != null ? mr.live_pf.toFixed(2) : "—"} • BT PF: ${mr.backtest_pf != null ? mr.backtest_pf.toFixed(2) : "—"}</div>
+          </div>`;
+        })() : "";
+
+        const posSummary = (e.open_positions || []).length
+          ? e.open_positions.slice(0, 3).map((p) => `<div class="engine-mini-row"><span>${esc(p.symbol)} <span style="color:var(--dim)">(${esc(p.status)})</span></span><span>${Number(p.weight_pct).toFixed(1)}%</span></div>`).join("")
+          : `<div class="engine-mini-row" style="color:var(--dim);"><span>100% ${esc(e.cash_label)}</span><span>Defensively parked</span></div>`;
+
+        const ordNote = e.recent_orders_count > 0
+          ? `${e.recent_orders_count} order(s) — latest ${esc(e.recent_orders[0].side)} ${esc(e.recent_orders[0].symbol)} (${esc(e.recent_orders[0].status)})`
+          : "0 recent orders";
+
+        return `<article class="engine-card ${cardCls}">
+          <div class="engine-head">
+            <div>
+              <h3 class="engine-name">${esc(e.name)}</h3>
+              <p class="engine-sub">${esc(e.subtitle)}</p>
+            </div>
+            <div class="engine-badges">
+              <span class="pill paper"><span class="dot"></span>PAPER_ONLY</span>
+              ${memeBadge}
+            </div>
+          </div>
+
+          <div class="engine-bal-row">
+            <div>
+              <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Isolated Mock Balance</div>
+              <div class="engine-bal">${fmtMoney(e.isolated_balance_usd)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Live P&amp;L</div>
+              <div class="mono ${liveRetCls}" style="font-weight:700;font-size:0.9rem;">${fmtMoney(e.live_pnl_usd, true)} (${fmtPct(e.live_return_pct)})</div>
+            </div>
+          </div>
+
+          <div class="engine-badges">${regimeBadge}${healthBadge}<span class="pill indigo">${esc(e.signal_date || "—")}</span></div>
+
+          <div class="engine-meta-grid">
+            <div class="em-item"><div class="em-l">WF Return</div><div class="em-v ${btRetCls}">${fmtPct(e.backtest_return_pct)}</div></div>
+            <div class="em-item"><div class="em-l">WF P&amp;L ($5k)</div><div class="em-v ${btRetCls}">${fmtMoney(e.backtest_net_pnl_usd, true)}</div></div>
+            <div class="em-item"><div class="em-l">Sharpe / Sort</div><div class="em-v">${e.backtest_sharpe != null ? e.backtest_sharpe.toFixed(2) : "—"} / ${e.backtest_sortino != null ? e.backtest_sortino.toFixed(2) : "—"}</div></div>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-label"><span>${esc(e.dd_basis_label || "Drawdown")} vs Kill-Switch</span><span class="mono">-${ddVal.toFixed(2)}% / -${ddLimit.toFixed(0)}%</span></div>
+            <div class="meter-track"><div class="meter-fill ${ddTone}" style="width:${ddRatio.toFixed(1)}%"></div></div>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-label"><span>Invested ${Number(e.invested_pct).toFixed(1)}%</span><span>${esc(e.cash_label)} ${Number(e.cash_pct).toFixed(1)}%</span></div>
+            <div class="meter-track"><div class="meter-fill split-inv" style="width:${Math.max(0, Math.min(100, Number(e.invested_pct))).toFixed(1)}%"></div></div>
+          </div>
+
+          ${memeTracker}
+
+          <div class="engine-mini-list">
+            <div style="display:flex;justify-content:space-between;color:#cbd5e1;font-weight:700;font-size:0.69rem;">
+              <span>Positions (${e.open_positions_count})</span>
+              <span style="color:var(--dim);font-weight:600;">${esc(e.schedule)}</span>
+            </div>
+            ${posSummary}
+            <div style="font-size:0.68rem;color:var(--cyan);margin-top:2px;">Orders: ${esc(ordNote)}</div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function convColor(c) {
+      if (c >= 80) return "linear-gradient(90deg,#16a34a,#22c55e)";
+      if (c >= 60) return "linear-gradient(90deg,#0284c7,#38bdf8)";
+      if (c >= 40) return "linear-gradient(90deg,#d97706,#fbbf24)";
+      return "linear-gradient(90deg,#dc2626,#f87171)";
+    }
+
+    function renderInsightsView() {
+      const ma = DATA.multi_asset;
+      const tbody = document.getElementById("insights-tbody");
+      if (!tbody) return;
+      if (!ma || !Array.isArray(ma.deep_insights)) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">Deep Insight feed will populate after the next telemetry sync.</td></tr>`;
+        return;
+      }
+      const sum = ma.deep_insights_summary || {};
+      const vc = sum.verdict_counts || {};
+      const buyTotal = Number(vc["STRONG BUY"] || 0) + Number(vc["BUY"] || 0);
+      document.getElementById("insights-kpis").innerHTML = [
+        ["Total Assets Scanned", sum.total_assets || ma.deep_insights.length, "US + Commodities + Crypto Radar"],
+        ["Strong Buy / Buy", `<span class="pos">${buyTotal}</span>`, `${vc["STRONG BUY"] || 0} Strong Buy • ${vc["BUY"] || 0} Buy`],
+        ["Auto-Executed Targets", `<span class="accent-text">${sum.auto_executed_count || 0}</span>`, "Active paper target weights > 0%"],
+        ["Trap / Illiquid Flagged", `<span class="warn-text">${sum.trap_flagged_count || 0}</span>`, `${vc["WATCH (ILLIQUID)"] || 0} Watch (Illiquid)`]
+      ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      const markets = ["All", "US Equities", "Commodities", "Crypto Majors", "Crypto Alts", "Memes (CEX/DEX)"];
+      const mc = sum.market_counts || {};
+      document.getElementById("ins-market-chips").innerHTML = `<span class="filter-label">Market</span>` + markets.map((m) =>
+        `<button class="chip ${insMarket === m ? "active" : ""}" data-ins-market="${esc(m)}">${esc(m)} (${mc[m] ?? 0})</button>`
+      ).join("");
+
+      const verdicts = ["All", "STRONG BUY", "BUY", "HOLD", "WATCH (ILLIQUID)", "AVOID"];
+      document.getElementById("ins-verdict-chips").innerHTML = `<span class="filter-label">Verdict</span>` + verdicts.map((v) =>
+        `<button class="chip ${insVerdict === v ? "active" : ""}" data-ins-verdict="${esc(v)}">${esc(v)} (${vc[v] ?? 0})</button>`
+      ).join("");
+
+      document.querySelectorAll("[data-ins-market]").forEach((btn) =>
+        btn.addEventListener("click", () => { insMarket = btn.dataset.insMarket; insExpandedId = null; renderInsightsView(); })
+      );
+      document.querySelectorAll("[data-ins-verdict]").forEach((btn) =>
+        btn.addEventListener("click", () => { insVerdict = btn.dataset.insVerdict; insExpandedId = null; renderInsightsView(); })
+      );
+
+      renderInsightsTable();
+    }
+
+    function renderInsightsTable() {
+      const ma = DATA?.multi_asset;
+      const tbody = document.getElementById("insights-tbody");
+      if (!ma || !Array.isArray(ma.deep_insights) || !tbody) return;
+      const q = (document.getElementById("ins-search")?.value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("ins-sort")?.value || "conviction";
+
+      const filtered = ma.deep_insights.filter((r) => {
+        if (insMarket !== "All" && r.market !== insMarket) return false;
+        if (insVerdict !== "All" && r.verdict !== insVerdict) return false;
+        if (q) {
+          const hay = `${r.symbol} ${r.market} ${r.sub_group} ${r.verdict} ${r.trap_flag} ${r.exec_tag} ${r.summary_note || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortMode === "symbol") return String(a.symbol).localeCompare(String(b.symbol));
+        if (sortMode === "target_wt") return (b.target_wt_pct - a.target_wt_pct) || (b.conviction - a.conviction);
+        return (b.conviction - a.conviction) || (b.target_wt_pct - a.target_wt_pct) || String(a.symbol).localeCompare(String(b.symbol));
+      });
+
+      const shown = insShowAll ? filtered : filtered.slice(0, 80);
+      const allBtn = document.getElementById("btn-ins-all");
+      if (allBtn) allBtn.textContent = insShowAll ? "Show Top 80" : `Show All (${filtered.length})`;
+      document.getElementById("insights-sub").textContent =
+        `Showing ${shown.length} of ${filtered.length} matching assets • Click any row to expand its 4-Pillar X-Ray Card.`;
+
+      if (!shown.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">No assets match the current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = shown.map((r) => {
+        const exp = insExpandedId === r.id;
+        const execCls = r.exec_tag === "AUTO-EXECUTED" ? "exec-auto" : r.exec_tag === "PAPER_ONLY (MEME)" ? "meme-lock" : "exec-radar";
+        const p = r.pillars || {};
+        const mainRow = `<tr class="insight-row ${exp ? "expanded" : ""}" data-ins-id="${esc(r.id)}">
+          <td><span class="chev">▸</span></td>
+          <td>
+            <div class="mono" style="font-weight:700;">${esc(r.symbol)}</div>
+            <div style="font-size:0.68rem;color:var(--dim);">${esc(r.market)} • ${esc(r.sub_group)}</div>
+          </td>
+          <td class="num">${esc(r.price_fmt)}</td>
+          <td class="num"><div class="conv-wrap"><div class="conv-bar"><div class="conv-fill" style="width:${Math.max(0, Math.min(100, r.conviction))}%;background:${convColor(r.conviction)}"></div></div><span>${r.conviction}</span></div></td>
+          <td><span class="pill ${badgeCls(r.verdict)}">${esc(r.verdict)}</span></td>
+          <td style="font-size:0.75rem;color:#cbd5e1;">${esc(r.rs_label)}</td>
+          <td><span class="pill ${badgeCls(r.trap_flag)}">${esc(r.trap_flag)}</span></td>
+          <td class="num">${r.target_wt_pct > 0 ? `${r.target_wt_pct.toFixed(2)}%` : "—"}</td>
+          <td><span class="pill ${execCls}">${esc(r.exec_tag)}</span></td>
+        </tr>`;
+        if (!exp) return mainRow;
+        const xrayRow = `<tr class="xray-row"><td colspan="9"><div class="xray-wrap"><div class="xray-grid">
+          <div class="xray-card">
+            <h4>1. Conviction &amp; Verdict</h4>
+            <p><span class="pill ${badgeCls(r.verdict)}">${esc(r.verdict)}</span> <strong class="mono">${r.conviction}/100</strong></p>
+            <div class="meter-track"><div class="meter-fill" style="width:${Math.max(0, Math.min(100, r.conviction))}%;background:${convColor(r.conviction)}"></div></div>
+            <p style="font-size:0.74rem;color:var(--muted);">${esc(p.p1_conviction || r.summary_note)}</p>
+          </div>
+          <div class="xray-card">
+            <h4>2. Model Signal / RS vs BM</h4>
+            <p>${esc(p.p2_signal || r.rs_label)}</p>
+            <span class="xray-sub">${esc(r.trend_label || "")}</span>
+          </div>
+          <div class="xray-card">
+            <h4>3. Risk &amp; Liquidity Trap Flags</h4>
+            <p><span class="pill ${badgeCls(r.trap_flag)}">${esc(r.trap_flag)}</span></p>
+            <span class="xray-sub">${esc(r.vol_label || "")} • ${esc(r.liquidity_label || "")}</span>
+            <p style="font-size:0.73rem;color:var(--muted);">${esc(p.p3_risk || "")}</p>
+          </div>
+          <div class="xray-card">
+            <h4>4. Exact Trade Plan &amp; Exec</h4>
+            <p class="mono" style="font-size:0.75rem;">Entry: <strong>${esc(r.entry_str)}</strong> | SL: <strong class="neg">${esc(r.sl_str)}</strong> | TP: <strong class="pos">${esc(r.tp_str)}</strong></p>
+            <p><span class="pill ${execCls}">${esc(r.exec_tag)}</span> <span class="xray-sub">Wt ${r.target_wt_pct.toFixed(2)}% • ${esc(r.exec_detail || "")}</span></p>
+          </div>
+        </div></div></td></tr>`;
+        return mainRow + xrayRow;
+      }).join("");
+
+      tbody.querySelectorAll(".insight-row").forEach((tr) =>
+        tr.addEventListener("click", () => {
+          const id = tr.dataset.insId;
+          insExpandedId = insExpandedId === id ? null : id;
+          renderInsightsTable();
+        })
+      );
     }
 
     function renderHeader() {
@@ -1764,6 +2141,9 @@
     );
     document.getElementById("ledger-search").addEventListener("input", renderLedgerTable);
     document.getElementById("btn-ledger-all").addEventListener("click", () => { ledgerShowAll = !ledgerShowAll; renderLedgerTable(); });
+    document.getElementById("ins-search").addEventListener("input", renderInsightsTable);
+    document.getElementById("ins-sort").addEventListener("change", renderInsightsTable);
+    document.getElementById("btn-ins-all").addEventListener("click", () => { insShowAll = !insShowAll; renderInsightsTable(); });
     document.getElementById("btn-export-csv").addEventListener("click", exportLedgerCsv);
     document.getElementById("btn-refresh").addEventListener("click", () => refreshLiveData(false));
 
@@ -1792,7 +2172,20 @@
       const { kpis, meta, pnl_summary: p, health, latest_signals_meta: sm } = DATA;
       if (!q) return "Type a question or tap one of the quick prompts below.";
 
-      // Direct symbol lookup (e.g., NVDA, AAPL, ORCL)
+      // Direct cross-asset lookup across all 3 engines (US Stocks, Commodities, Crypto Radar)
+      const insList = DATA.multi_asset?.deep_insights || [];
+      const insMatch = insList.find((r) => new RegExp(`\\b${String(r.symbol).replace(/\*/g, "\\*").toLowerCase()}\\b`).test(q));
+      if (insMatch) {
+        return [
+          `${insMatch.symbol} (${insMatch.market} • ${insMatch.sub_group})`,
+          `• Conviction: ${insMatch.conviction}/100 | Verdict: ${insMatch.verdict}`,
+          `• Price: ${insMatch.price_fmt} | Trap: ${insMatch.trap_flag} | Exec: ${insMatch.exec_tag}`,
+          `• Signal: ${insMatch.rs_label}`,
+          `• Plan: Entry ${insMatch.entry_str} | SL ${insMatch.sl_str} | TP ${insMatch.tp_str} | Wt ${insMatch.target_wt_pct.toFixed(2)}%`
+        ].join("\n");
+      }
+
+      // Fallback direct US symbol lookup
       const symMatch = DATA.signals.find((s) => new RegExp(`\\b${s.symbol.toLowerCase()}\\b`).test(q));
       if (symMatch) {
         return [
@@ -1848,6 +2241,14 @@
         ).join("\n") + `\n\nSpread vs ${meta.benchmark}: ${fmtPct(kpis.excess_return_pct)}.`;
       }
 
+      const maEngines = DATA.multi_asset?.engines || [];
+      if (maEngines.length) {
+        return [
+          `Multi-Asset Command Center (${meta.execution_mode}) — ${kpis.latest_date}`,
+          ...maEngines.map((e) => `• ${e.name}: ${fmtMoney(e.isolated_balance_usd)} | ${e.regime} | ${e.health_status}${e.meme_mode ? " | MEME_MODE=" + e.meme_mode : ""}`),
+          `• Deep Insight Assets: ${DATA.multi_asset?.deep_insights_summary?.total_assets || 0} scanned across US, Commodities & Crypto.`
+        ].join("\n");
+      }
       return [
         `Gemini AI Trading Model (${meta.execution_mode}) — ${kpis.latest_date}`,
         `• Regime: ${kpis.market_regime} (${meta.benchmark} 100d-MA: ${fmtPct(kpis.benchmark_trend_pct)})`,

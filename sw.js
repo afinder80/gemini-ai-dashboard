@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gemini-ai-trade-v1';
+const CACHE_NAME = 'gemini-ai-trade-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -22,7 +22,12 @@ self.addEventListener('fetch', (event) => {
   ) {
     return;
   }
-  if (url.pathname.endsWith('/data.json')) {
+  if (
+    url.pathname.endsWith('/data.json') ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('/gemini-ai-dashboard/')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
