@@ -806,7 +806,7 @@
             <span class="pill paper" id="badge-exec"><span class="dot"></span>PAPER_ONLY</span>
             <span class="pill" id="badge-health">LOADING</span>
           </h1>
-          <p class="brand-sub" id="header-sub">Auto-updating from GitHub every weekday at 22:45 UTC (after US close)</p>
+          <p class="brand-sub" id="header-sub">Live P&amp;L syncs every 3h • Signals rebalance daily (US/Comm) &amp; 4h (Crypto)</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1368,12 +1368,20 @@
         })() : "";
 
         const posSummary = (e.open_positions || []).length
-          ? e.open_positions.slice(0, 3).map((p) => `<div class="engine-mini-row"><span>${esc(p.symbol)} <span style="color:var(--dim)">(${esc(p.status)})</span></span><span>${Number(p.weight_pct).toFixed(1)}%</span></div>`).join("")
+          ? e.open_positions.slice(0, 4).map((p) => {
+              const uplHtml = p.unrealized_pl != null
+                ? `<span class="${Number(p.unrealized_pl) >= 0 ? "pos" : "neg"}">${fmtMoney(p.unrealized_pl, true)}${p.unrealized_pl_pct != null ? ` (${fmtPct(p.unrealized_pl_pct, 1)})` : ""}</span>`
+                : `<span>${Number(p.weight_pct).toFixed(1)}%</span>`;
+              return `<div class="engine-mini-row"><span>${esc(p.symbol)} <span style="color:var(--dim)">(${esc(p.status)})</span></span><span>${Number(p.weight_pct).toFixed(1)}% • ${uplHtml}</span></div>`;
+            }).join("")
           : `<div class="engine-mini-row" style="color:var(--dim);"><span>100% ${esc(e.cash_label)}</span><span>Defensively parked</span></div>`;
 
         const ordNote = e.recent_orders_count > 0
-          ? `${e.recent_orders_count} order(s) — latest ${esc(e.recent_orders[0].side)} ${esc(e.recent_orders[0].symbol)} (${esc(e.recent_orders[0].status)})`
+          ? `${e.recent_orders_count} order(s) — latest ${esc(e.recent_orders[0].side)} ${esc(e.recent_orders[0].symbol)} [${esc(e.recent_orders[0].status)}]`
           : "0 recent orders";
+        const engSync = e.last_synced_utc ? `Synced ${String(e.last_synced_utc).slice(5, 16).replace("T", " ")} UTC` : esc(e.schedule);
+        const balDisplay = e.live_balance ?? e.isolated_balance_usd;
+        const pnlPctDisplay = e.live_pnl_pct ?? e.live_return_pct;
 
         return `<article class="engine-card ${cardCls}">
           <div class="engine-head">
@@ -1390,11 +1398,11 @@
           <div class="engine-bal-row">
             <div>
               <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Isolated Mock Balance</div>
-              <div class="engine-bal">${fmtMoney(e.isolated_balance_usd)}</div>
+              <div class="engine-bal">${fmtMoney(balDisplay)}</div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Live P&amp;L</div>
-              <div class="mono ${liveRetCls}" style="font-weight:700;font-size:0.9rem;">${fmtMoney(e.live_pnl_usd, true)} (${fmtPct(e.live_return_pct)})</div>
+              <div class="mono ${liveRetCls}" style="font-weight:700;font-size:0.9rem;">${fmtMoney(e.live_pnl_usd, true)} (${fmtPct(pnlPctDisplay)})</div>
             </div>
           </div>
 
@@ -1421,7 +1429,7 @@
           <div class="engine-mini-list">
             <div style="display:flex;justify-content:space-between;color:#cbd5e1;font-weight:700;font-size:0.69rem;">
               <span>Positions (${e.open_positions_count})</span>
-              <span style="color:var(--dim);font-weight:600;">${esc(e.schedule)}</span>
+              <span style="color:var(--dim);font-weight:600;">${engSync}</span>
             </div>
             ${posSummary}
             <div style="font-size:0.68rem;color:var(--cyan);margin-top:2px;">Orders: ${esc(ordNote)}</div>
@@ -1565,14 +1573,18 @@
       );
     }
 
+    let lastSupabaseFetchMs = 0;
+
     function renderHeader() {
       const { meta, kpis } = DATA;
       document.getElementById("badge-exec").innerHTML = `<span class="dot"></span>${esc(meta.execution_mode)}`;
       const hb = document.getElementById("badge-health");
       hb.innerHTML = `<span class="dot"></span>${esc(kpis.health_status)}`;
       hb.className = `pill ${badgeCls(kpis.health_status)}`;
+      const freshTs = DATA.multi_asset?.last_synced_utc || meta.last_synced_utc || meta.synced_at_utc || meta.generated_at_utc || "";
+      const syncLabel = freshTs ? `Live synced ${String(freshTs).slice(0, 16).replace("T", " ")} UTC` : "Awaiting live sync";
       document.getElementById("header-sub").textContent =
-        `Updated ${meta.generated_at_utc.slice(0, 16).replace("T", " ")} UTC • ${meta.symbols_count} US symbols • ${meta.schedule_note}`;
+        `${syncLabel} • Live P&L syncs every 3h • Signals rebalance daily (US/Comm) & 4h (Crypto)`;
     }
 
     function renderOverview() {
@@ -2087,12 +2099,15 @@
         if (payload?.meta?.execution_mode !== "PAPER_ONLY") {
           throw new Error("Safety violation: payload execution_mode is not PAPER_ONLY.");
         }
-        const changed = !DATA || payload.meta.generated_at_utc !== DATA.meta.generated_at_utc;
+        const prevTs = DATA?.multi_asset?.last_synced_utc || DATA?.meta?.last_synced_utc || DATA?.meta?.synced_at_utc || DATA?.meta?.generated_at_utc || "";
+        const nextTs = payload?.multi_asset?.last_synced_utc || payload?.meta?.last_synced_utc || payload?.meta?.synced_at_utc || payload?.meta?.generated_at_utc || "";
+        const changed = !DATA || nextTs !== prevTs;
         DATA = payload;
+        lastSupabaseFetchMs = Date.now();
         setPrivateShellVisible(true);
         renderAll();
-        document.getElementById("refresh-status").textContent = `Live DB ${new Date().toTimeString().slice(0, 5)}`;
-        if (!silent) toast(changed ? "Synced latest run from Supabase!" : "Already up to date.");
+        document.getElementById("refresh-status").textContent = `Auto-sync 5m • ${new Date().toTimeString().slice(0, 5)}`;
+        if (!silent) toast(changed ? "Synced latest live telemetry from Supabase!" : "Already up to date.");
       } catch (err) {
         const msg = err?.message || "Failed to load dashboard from Supabase.";
         if (!DATA) {
@@ -2335,6 +2350,11 @@
         setInterval(() => {
           if (!document.hidden && DATA) loadFromSupabase(true);
         }, 5 * 60 * 1000);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && DATA && Date.now() - lastSupabaseFetchMs >= 5 * 60 * 1000) {
+            loadFromSupabase(true);
+          }
+        });
         return;
       }
 
