@@ -171,6 +171,7 @@
     /* Desktop Tabs */
     .desktop-nav {
       display: none;
+      flex-wrap: wrap;
       gap: 6px;
       padding: 6px;
       background: var(--surface);
@@ -188,15 +189,16 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--sans);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 9px 18px;
+      padding: 9px 15px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      white-space: nowrap;
     }
     .tab-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
     .tab-btn.active {
@@ -205,36 +207,43 @@
       box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
     }
 
-    /* Mobile Bottom Nav (Android App Feel) */
+    /* Mobile Bottom Nav (Scrollable 8-View Android App Bar) */
     .mobile-nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       z-index: 100;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(9, 14, 26, 0.94);
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 4px;
+      background: rgba(9, 14, 26, 0.96);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
     }
+    .mobile-nav::-webkit-scrollbar { display: none; }
     @media (min-width: 900px) {
       .mobile-nav { display: none; }
     }
     .m-tab {
+      flex: 0 0 auto;
+      min-width: 66px;
       border: none;
       background: transparent;
       color: var(--dim);
       font-family: var(--sans);
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 6px 2px;
+      padding: 6px 6px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .m-tab svg { width: 19px; height: 19px; }
     .m-tab.active { color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
@@ -283,7 +292,7 @@
     .neg { color: var(--red); }
     .warn-text { color: var(--amber); }
     .accent-text { color: var(--cyan); }
-    .mono { font-family: var(--mono); }
+    .mono { font-family: var(--mono); white-space: nowrap; }
 
     /* Panels & Grids */
     .panel {
@@ -733,7 +742,8 @@
     .em-item .em-l { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); font-weight: 700; }
     .em-item .em-v { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; margin-top: 2px; }
     .meter-block { display: flex; flex-direction: column; gap: 4px; }
-    .meter-label { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); }
+    .meter-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 0.7rem; color: var(--muted); }
+    .meter-label .mono { white-space: normal; text-align: right; }
     .meter-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
     .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .meter-fill.ok { background: linear-gradient(90deg, #22c55e, #38bdf8); }
@@ -766,6 +776,104 @@
     .conv-fill { height: 100%; border-radius: 999px; }
     .chev { display: inline-block; width: 14px; color: var(--dim); font-size: 0.78rem; transition: transform 0.15s ease; }
     .insight-row.expanded .chev { transform: rotate(90deg); color: var(--cyan); }
+
+    /* Compact Top Market Indicators & 4-Layer Freshness Bar */
+    .indicators-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 13px;
+      background: rgba(9, 14, 26, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(12px);
+    }
+    .ind-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .ind-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 8px;
+      background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border);
+      font-size: 0.71rem; font-weight: 600; color: #e2e8f0; white-space: nowrap;
+    }
+    .ind-chip .k { color: var(--dim); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .fresh-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.66rem; font-family: var(--mono); color: #94a3b8; white-space: nowrap;
+    }
+    .fresh-chip b { color: #cbd5e1; font-family: var(--sans); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Unified 4-Tab Reusable Sleeve Module */
+    .subtab-nav {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      background: rgba(2, 6, 23, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 16px; max-width: 100%;
+    }
+    .subtab-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: var(--sans); font-size: 0.81rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .subtab-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+    .subtab-btn.active { background: rgba(56, 189, 248, 0.2); color: #f0f9ff; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45); }
+    .sleeve-pane { display: none; animation: fadeIn 0.2s ease; }
+    .sleeve-pane.active { display: block; }
+    .engine-cta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .engine-cta .btn { padding: 6px 11px; font-size: 0.74rem; }
+    .engine-link-title { cursor: pointer; transition: color 0.15s ease; }
+    .engine-link-title:hover { color: #7dd3fc; }
+    .sleeve-banner-us { border-color: rgba(56, 189, 248, 0.36); background: rgba(56, 189, 248, 0.08); }
+    .sleeve-banner-comm { border-color: rgba(245, 158, 11, 0.38); background: rgba(245, 158, 11, 0.08); }
+    .sleeve-banner-crypto { border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.08); }
+    .panel, .kpi-card, .engine-card, .callout, .indicators-bar { min-width: 0; max-width: 100%; }
+    .table-wrap { max-width: 100%; }
+    @media (max-width: 640px) {
+      .shell { padding: 12px 10px 24px; }
+      .topbar { padding: 12px 14px; }
+      .brand-title { font-size: 1.02rem; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-card { padding: 12px 13px; }
+      .kpi-value { font-size: 1.18rem; }
+      .indicators-bar { padding: 9px 10px; gap: 7px; }
+      .panel { padding: 14px 12px; }
+      .engine-bal { font-size: 1.32rem; }
+      .subtab-nav { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+      .subtab-btn { text-align: center; padding: 7px 8px; font-size: 0.78rem; }
+      .news-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+    .reason-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .rcode {
+      display: inline-block; padding: 2px 6px; border-radius: 6px;
+      font-family: var(--mono); font-size: 0.64rem; font-weight: 700;
+      background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .rcode.pass { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .rcode.warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.4); }
+    .rcode.block { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    .rcode.meme { background: rgba(244, 63, 94, 0.18); color: #fda4af; border-color: rgba(244, 63, 94, 0.45); }
+    .news-list { display: flex; flex-direction: column; gap: 8px; }
+    .news-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(2, 6, 23, 0.4); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); font-size: 0.82rem;
+    }
+    .news-item:hover { border-color: var(--cyan); }
+    .news-meta { font-size: 0.69rem; color: var(--dim); font-family: var(--mono); white-space: nowrap; }
+    .cal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .slip-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      padding: 10px 14px; margin-bottom: 14px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.78rem;
+    }
   </style>
 </head>
 <body>
@@ -811,17 +919,25 @@
       </div>
       <div class="header-actions">
         <span class="pill indigo mono" id="refresh-status">Auto-sync: 5m</span>
-        <button class="btn" id="btn-refresh" type="button">↻ Refresh</button>
         <button class="btn" id="btn-signout" type="button" style="display:none;">Sign Out</button>
         <button class="btn primary" id="btn-install" type="button" style="display:none;">⬇ Install App</button>
       </div>
     </header>
 
+    <!-- Compact Top Market Indicators & 4-Layer Freshness Bar (Shared Refresh) -->
+    <section class="indicators-bar" id="top-indicators-bar" aria-label="Market regime and freshness indicators">
+      <div class="ind-group" id="top-regime-chips"></div>
+      <div class="ind-group" id="top-freshness-chips"></div>
+      <button class="btn" id="btn-refresh" type="button" title="Bust cache and refresh all tabs">↻ Refresh All</button>
+    </section>
+
     <nav class="desktop-nav" role="tablist">
       <button class="tab-btn active" data-tab="overview">Command Center</button>
+      <button class="tab-btn" data-tab="sleeve" data-sleeve="us_equities">US Equities</button>
+      <button class="tab-btn" data-tab="sleeve" data-sleeve="commodities">Commodities</button>
+      <button class="tab-btn" data-tab="sleeve" data-sleeve="crypto">Crypto</button>
       <button class="tab-btn" data-tab="insights">Deep Insight</button>
       <button class="tab-btn" data-tab="pnl">P&amp;L &amp; Analytics</button>
-      <button class="tab-btn" data-tab="signals">US Signals</button>
       <button class="tab-btn" data-tab="ledger">Ledger</button>
       <button class="tab-btn" data-tab="health">Model Health</button>
     </nav>
@@ -876,6 +992,108 @@
             </div>
           </div>
           <div class="chart-box-sm"><canvas id="dailyPnlChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SINGLE REUSABLE 4-TAB SLEEVE MODULE (US Equities V4.5, Commodities V1.0, Crypto 2-Sleeve V1.0) -->
+    <section class="tab-view" id="view-sleeve" aria-label="Unified Sleeve Module">
+      <div class="callout" id="sleeve-banner"></div>
+
+      <div class="subtab-nav" id="sleeve-subtabs" role="tablist" aria-label="Sleeve views">
+        <button class="subtab-btn active" data-sleeve-tab="portfolio">Portfolio</button>
+        <button class="subtab-btn" data-sleeve-tab="scorecard">Scorecard</button>
+        <button class="subtab-btn" data-sleeve-tab="decisions">Decisions</button>
+        <button class="subtab-btn" data-sleeve-tab="context">Market Context</button>
+      </div>
+
+      <div class="sleeve-pane active" id="sleeve-pane-portfolio">
+        <div class="kpi-grid" id="sleeve-port-kpis"></div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Allocation &amp; Reserve Split</h2>
+              <p class="panel-sub" id="sleeve-alloc-sub"></p>
+            </div>
+          </div>
+          <div class="meter-block" style="margin-bottom:10px;">
+            <div class="meter-label"><span id="sleeve-inv-label">Invested vs Cash Reserve</span><span class="mono" id="sleeve-split-label">0.0% / 100.0%</span></div>
+            <div class="meter-track"><div class="meter-fill split-inv" id="sleeve-split-bar" style="width:0%"></div></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label"><span id="sleeve-budget-label">Target Sleeve Budget</span><span class="mono" id="sleeve-budget-note"></span></div>
+            <div class="meter-track" id="sleeve-budget-bar" style="display:flex;"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header"><div><h2>Holdings &amp; Reserves</h2><p class="panel-sub" id="sleeve-holds-sub">Normalized status: FILLED • TARGET_QUEUED • CASH_PARK</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Asset</th><th>Group</th><th class="num">Qty</th><th class="num">Value</th><th class="num">Weight</th><th>Status</th></tr></thead><tbody id="sleeve-holds-tbody"></tbody></table></div>
+          </div>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header"><div><h2>Recent Ledger / Transactions</h2><p class="panel-sub" id="sleeve-tx-sub">Isolated sleeve history (newest first)</p></div></div>
+            <div class="table-wrap" style="max-height:380px;overflow-y:auto;"><table><thead><tr><th>Date</th><th>Type</th><th>Regime</th><th class="num">Equity</th><th class="num">Exp %</th><th>Details</th></tr></thead><tbody id="sleeve-tx-tbody"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sleeve-pane" id="sleeve-pane-scorecard">
+        <div class="kpi-grid" id="sleeve-score-kpis"></div>
+        <div class="panel" id="sleeve-gate-panel" style="display:none;"></div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Strategy &amp; Benchmark Comparison</h2>
+              <p class="panel-sub" id="sleeve-score-sub"></p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Strategy / Benchmark</th><th class="num">Return %</th><th class="num">Net P&amp;L ($5k)</th><th class="num">Max DD %</th><th class="num">Sharpe</th><th class="num">Sortino</th><th class="num">PF</th><th class="num">Trades</th><th>Notes</th></tr></thead>
+              <tbody id="sleeve-bench-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sleeve-pane" id="sleeve-pane-decisions">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="sleeve-dec-title">Screening Funnel &amp; Decisions</h2>
+              <p class="panel-sub" id="sleeve-dec-sub"></p>
+            </div>
+            <div class="controls">
+              <input class="search" id="sleeve-dec-search" placeholder="Search symbol, group, reason code..." />
+              <select class="filter" id="sleeve-dec-filter">
+                <option value="ALL">All Statuses</option>
+                <option value="SELECTED">Selected</option>
+                <option value="QUEUED">Queued / Benchmark</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:600px;overflow-y:auto;">
+            <table>
+              <thead><tr><th>Symbol</th><th>Group</th><th>Status</th><th class="num">Score</th><th class="num">Price</th><th>Metrics</th><th class="num">Target Wt</th><th>Reason Codes &amp; Detail</th></tr></thead>
+              <tbody id="sleeve-dec-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sleeve-pane" id="sleeve-pane-context">
+        <div class="kpi-grid" id="sleeve-ctx-kpis"></div>
+        <div class="grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header"><div><h2>News &amp; Context Feed</h2><p class="panel-sub" id="sleeve-news-sub"></p></div></div>
+            <div class="news-list" id="sleeve-news-list"></div>
+          </div>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header"><div><h2>Upcoming Economic &amp; Macro Events</h2><p class="panel-sub">Scheduled catalysts monitored alongside regime filters (context only)</p></div></div>
+            <div id="sleeve-cal-links"></div>
+            <p class="panel-sub" id="sleeve-ctx-foot" style="margin-top:12px;"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -960,6 +1178,50 @@
         <div class="month-grid" id="month-heatmap"></div>
       </div>
 
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Cross-Sleeve Performance Comparison (Isolated $5,000 Mock Balances)</h2>
+            <p class="panel-sub">Side-by-side comparison of parallel PAPER_ONLY sleeves — intentionally never summed together</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sleeve</th><th>Regime</th><th>Health</th>
+                <th class="num">Isolated NAV</th><th class="num">Live P&amp;L</th>
+                <th class="num">WF Return %</th><th class="num">Max DD / KS</th>
+                <th class="num">Sharpe / Sort</th><th class="num">Slippage (bps)</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="pnl-cross-sleeve-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Modeled vs. Actual Alpaca Paper Slippage</h2>
+            <p class="panel-sub" id="pnl-slip-sub">Signed slippage in bps &amp; USD (+ = adverse cost, − = price improvement) vs. 25 bps modeled fee</p>
+          </div>
+        </div>
+        <div class="kpi-grid" id="pnl-slip-kpis"></div>
+        <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Engine</th><th>Symbol</th><th>Side</th><th class="num">Qty</th>
+                <th class="num">Modeled Px</th><th class="num">Actual Fill Px</th>
+                <th class="num">Slippage (bps)</th><th class="num">Slippage ($)</th><th class="num">vs 25 bps Fee</th>
+              </tr>
+            </thead>
+            <tbody id="pnl-slip-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="panel" style="margin-bottom:0;">
           <div class="panel-header">
@@ -1009,71 +1271,10 @@
       </div>
     </section>
 
-    <!-- TAB 3: TRADES & SIGNALS -->
-    <section class="tab-view" id="view-signals">
-      <div class="callout" id="signal-banner"></div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Latest Signals (<span id="sig-date"></span>)</h2>
-            <p class="panel-sub" id="sig-sub"></p>
-          </div>
-          <div class="controls">
-            <input class="search" id="sig-search" placeholder="Search symbol/sector..." />
-            <select class="filter" id="sig-sector"><option value="">All Sectors</option></select>
-            <select class="filter" id="sig-action"><option value="">All Actions</option></select>
-            <span class="pill" id="sig-count"></span>
-          </div>
-        </div>
-        <div class="table-wrap" style="max-height:460px;overflow-y:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th class="sortable" data-sort="symbol">Symbol</th>
-                <th class="sortable" data-sort="sector">Sector</th>
-                <th class="num sortable" data-sort="close">Close</th>
-                <th class="num sortable" data-sort="rf_probability">RF Probability</th>
-                <th class="num sortable" data-sort="target_weight_pct">Target Wt</th>
-                <th class="num sortable" data-sort="paper_target_dollars">Target $</th>
-                <th class="sortable" data-sort="action">Action</th>
-                <th class="num sortable" data-sort="r20_pct">20d Ret</th>
-                <th class="num sortable" data-sort="vol20_ann_pct">Ann Vol</th>
-              </tr>
-            </thead>
-            <tbody id="signals-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Recent Executed Trades (Non-Zero Turnover Days)</h2>
-            <p class="panel-sub">Simplified trade-only view — quiet hold/cash sessions are hidden here</p>
-          </div>
-        </div>
-        <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Type</th>
-                <th class="num">Turnover</th>
-                <th class="num">Fee Paid</th>
-                <th class="num">Daily P&amp;L</th>
-                <th>Trade Details</th>
-              </tr>
-            </thead>
-            <tbody id="recent-trades-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     <!-- TAB 4: SEPARATE FULL LEDGER -->
     <section class="tab-view" id="view-ledger">
       <div class="kpi-grid" id="ledger-kpis"></div>
+      <div class="slip-strip" id="ledger-slip-strip"></div>
 
       <div class="panel">
         <div class="panel-header">
@@ -1228,11 +1429,23 @@
     </form>
   </aside>
 
-  <!-- Mobile Bottom Navigation (Android / PWA) -->
+  <!-- Mobile Bottom Navigation (Scrollable 8-View Android / PWA) -->
   <nav class="mobile-nav" aria-label="Primary navigation">
     <button class="m-tab active" data-tab="overview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
       Command
+    </button>
+    <button class="m-tab" data-tab="sleeve" data-sleeve="us_equities">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V8m6 10V4m6 14v-6m4 6H2"/></svg>
+      US Eq
+    </button>
+    <button class="m-tab" data-tab="sleeve" data-sleeve="commodities">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+      Comm
+    </button>
+    <button class="m-tab" data-tab="sleeve" data-sleeve="crypto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 8h4.5a2 2 0 0 1 0 4H9m0 0h5a2 2 0 0 1 0 4H9M11 6v2M11 16v2"/></svg>
+      Crypto
     </button>
     <button class="m-tab" data-tab="insights">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -1247,7 +1460,7 @@
       Ledger
     </button>
     <button class="m-tab" data-tab="health">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
       Health
     </button>
   </nav>
@@ -1259,14 +1472,14 @@
     let charts = {};
     let eqRange = 0;
     let eqMode = "nav";
-    let sigSortKey = "rf_probability";
-    let sigSortDir = -1;
     let ledgerChip = "all";
     let ledgerShowAll = false;
     let insMarket = "All";
     let insVerdict = "All";
     let insShowAll = false;
     let insExpandedId = null;
+    let activeSleeveId = "us_equities";
+    let activeSleeveSubTab = "portfolio";
     let deferredInstallPrompt = null;
 
     const fmtMoney = (n, signed = false) => {
@@ -1283,15 +1496,15 @@
     };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    const badgeCls = (s) => {
+    function badgeCls(s) {
       const k = String(s || "").toUpperCase();
-      if (["HEALTHY", "OK", "BULL", "BUY (PAPER)", "TRUE", "STRONG BUY", "BUY", "AUTO-EXECUTED", "ACTIVE_PAPER", "CLEAN", "RISK-ON"].includes(k)) return "ok";
-      if (["WATCH (ILLIQUID)"].includes(k)) return "watch-liq";
-      if (["DEGRADED", "WARNING", "SIDEWAYS", "REBALANCE", "HOLD", "CASH_PARK", "SGOV CASH PARK", "BELOW_P50_FLOOR", "THIN_REL_VOL"].includes(k)) return "warn";
-      if (["REVIEW_REQUIRED", "CRITICAL", "BEAR", "BTC BEAR", "BEAR FILTERED", "BEAR FLATTEN", "BEAR CASH", "HALTED", "ANOMALY FILTERED", "ANOMALY_FILTERED", "BEAR_FILTERED", "BELOW_100D_SMA", "HIGH_VOL", "AVOID", "FALSE"].includes(k)) return "crit";
+      if (["HEALTHY", "OK", "BULL", "BUY (PAPER)", "TRUE", "STRONG BUY", "BUY", "AUTO-EXECUTED", "ACTIVE_PAPER", "CLEAN", "RISK-ON", "FILLED", "SELECTED", "ACTIVE"].includes(k)) return "ok";
+      if (["WATCH (ILLIQUID)", "TARGET_QUEUED", "QUEUED"].includes(k)) return "watch-liq";
+      if (["DEGRADED", "WARNING", "SIDEWAYS", "REBALANCE", "HOLD", "CASH_PARK", "SGOV CASH PARK", "SGOV PARK", "SGOV_PARK", "BELOW_P50_FLOOR", "THIN_REL_VOL"].includes(k)) return "warn";
+      if (["REVIEW_REQUIRED", "CRITICAL", "BEAR", "BTC BEAR", "BEAR FILTERED", "BEAR FLATTEN", "BEAR CASH", "BEAR_CASH", "HALTED", "ANOMALY FILTERED", "ANOMALY_FILTERED", "BEAR_FILTERED", "BELOW_100D_SMA", "HIGH_VOL", "AVOID", "FALSE", "REJECTED"].includes(k)) return "crit";
       if (["MEME_MODE: PAPER_ONLY", "PAPER_ONLY (MEME)"].includes(k)) return "meme-lock";
       return "indigo";
-    };
+    }
 
     const toast = (msg) => {
       const el = document.getElementById("toast");
@@ -1307,23 +1520,281 @@
       charts[id] = new Chart(canvas.getContext("2d"), config);
     };
 
-    function switchTab(name) {
+    function openSleeve(sleeveId, subTab = "portfolio") {
+      activeSleeveId = sleeveId || "us_equities";
+      activeSleeveSubTab = subTab || "portfolio";
+      switchTab("sleeve", activeSleeveId);
+      renderSleeveModule();
+      switchSleeveSubTab(activeSleeveSubTab);
+    }
+
+    function switchTab(name, sleeveId = null) {
+      if (name === "sleeve" && sleeveId) {
+        activeSleeveId = sleeveId;
+        renderSleeveModule();
+      }
       document.querySelectorAll(".tab-view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
-      document.querySelectorAll(".tab-btn, .m-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-btn, .m-tab").forEach((b) => {
+        const match = b.dataset.tab === name && (name !== "sleeve" || b.dataset.sleeve === activeSleeveId);
+        b.classList.toggle("active", match);
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderAll() {
       if (!DATA) return;
       renderHeader();
+      renderTopIndicators();
       renderMultiAssetStrip();
       renderOverview();
+      renderSleeveModule();
       renderInsightsView();
       renderPnl();
-      renderSignalsView();
       renderLedgerView();
       renderHealthView();
       renderFooter();
+    }
+
+    function shortUtc(ts) {
+      if (!ts) return "—";
+      const s = String(ts);
+      return s.length >= 16 ? s.slice(5, 16).replace("T", " ") + "Z" : s;
+    }
+
+    function renderTopIndicators() {
+      const ma = DATA.multi_asset || {};
+      const ti = ma.top_indicators || {};
+      const fr = ti.freshness || {};
+      const rEl = document.getElementById("top-regime-chips");
+      const fEl = document.getElementById("top-freshness-chips");
+      if (rEl) {
+        const spyReg = ti.spy_regime || DATA.kpis?.market_regime || "—";
+        const btcReg = ti.btc_regime || "—";
+        const commGate = ti.comm_gate || "—";
+        rEl.innerHTML = [
+          `<span class="ind-chip"><span class="k">SPY</span><span class="pill ${badgeCls(spyReg)}" style="padding:2px 7px;">${esc(spyReg)}</span>${ti.spy_trend_pct != null ? `<span class="mono">${fmtPct(ti.spy_trend_pct, 1)}</span>` : ""}</span>`,
+          `<span class="ind-chip"><span class="k">BTC</span><span class="pill ${badgeCls("BTC " + btcReg)}" style="padding:2px 7px;">${esc(btcReg)}</span>${ti.btc_close != null ? `<span class="mono">${fmtMoney(ti.btc_close, false).replace(/\.00$/, "")}</span>` : ""}</span>`,
+          `<span class="ind-chip"><span class="k">COMM</span><span class="pill ${badgeCls(commGate)}" style="padding:2px 7px;">${esc(commGate)}</span>${ti.comm_sgov_pct != null ? `<span class="mono">${Number(ti.comm_sgov_pct).toFixed(0)}%</span>` : ""}</span>`
+        ].join("");
+      }
+      if (fEl) {
+        const brokerTs = fr.broker_sync || ma.last_synced_utc || DATA.meta?.last_synced_utc || "";
+        fEl.innerHTML = [
+          `<span class="fresh-chip"><b>Session</b> ${esc(fr.market_session || DATA.kpis?.latest_date || "—")}</span>`,
+          `<span class="fresh-chip"><b>Checkpoint</b> ${esc(shortUtc(fr.state_checkpoint))}</span>`,
+          `<span class="fresh-chip"><b>Broker</b> ${esc(shortUtc(brokerTs))}</span>`,
+          `<span class="fresh-chip"><b>Build</b> ${esc(shortUtc(fr.dashboard_build || DATA.meta?.generated_at_utc))}</span>`
+        ].join("");
+      }
+    }
+
+    function switchSleeveSubTab(name) {
+      activeSleeveSubTab = name;
+      document.querySelectorAll("#sleeve-subtabs .subtab-btn").forEach((b) =>
+        b.classList.toggle("active", b.dataset.sleeveTab === name)
+      );
+      document.querySelectorAll(".sleeve-pane").forEach((p) =>
+        p.classList.toggle("active", p.id === `sleeve-pane-${name}`)
+      );
+    }
+
+    function rcodeCls(code) {
+      const c = String(code || "").toUpperCase();
+      if (c.startsWith("PASS") || c.startsWith("SELECTED") || c === "SGOV_CASH_PARK_ACTIVE") return "pass";
+      if (c.includes("MEME_MODE")) return "meme";
+      if (c.includes("LOW_VOL") || c.includes("ALT_SLEEVE") || c.includes("SCORE_BELOW") || c.includes("TOP8") || c.includes("P50") || c.includes("BENCHMARK") || c.includes("STANDBY")) return "warn";
+      return "block";
+    }
+
+    function renderSleeveModule() {
+      const sleeves = DATA.multi_asset?.sleeves || {};
+      const slv = sleeves[activeSleeveId];
+      if (!slv) return;
+      const m = slv.meta || {};
+      const p = slv.portfolio || {};
+      const sc = slv.scorecard || {};
+      const ctx = slv.market_context || {};
+
+      // Banner
+      const banner = document.getElementById("sleeve-banner");
+      const bannerCls = m.id === "commodities" ? "sleeve-banner-comm" : m.id === "crypto" ? "sleeve-banner-crypto" : "sleeve-banner-us";
+      banner.className = `callout ${bannerCls}`;
+      const flagPills = (m.mode_flags || ["PAPER_ONLY"]).map((f) => {
+        const cls = String(f).includes("MEME_MODE") ? "meme-lock" : "paper";
+        const icon = String(f).includes("MEME_MODE") ? "🔒 " : `<span class="dot"></span>`;
+        return `<span class="pill ${cls}">${icon}${esc(f)}</span>`;
+      }).join("");
+      banner.innerHTML = `
+        <div>
+          <strong>${esc(m.name)}</strong>
+          <div style="font-size:0.77rem;color:var(--muted);">${esc(m.subtitle || "")} • ${esc(m.schedule || "")}</div>
+        </div>
+        <div class="engine-badges">
+          ${flagPills}
+          <span class="pill ${badgeCls(m.regime)}">${esc(m.regime)}</span>
+          <span class="pill ${badgeCls(m.health)}">${esc(m.health)}</span>
+        </div>`;
+
+      // Portfolio Pane
+      const pnlCls = (m.live_pnl_usd || 0) > 0 ? "pos" : (m.live_pnl_usd || 0) < 0 ? "neg" : "";
+      const slipStr = sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : "—";
+      document.getElementById("sleeve-port-kpis").innerHTML = [
+        ["Isolated NAV", fmtMoney(m.isolated_nav_usd), `Start ${fmtMoney(m.starting_capital_usd)} (do not sum)`],
+        [esc(p.cash_label || "Cash"), fmtMoney(p.cash_usd), `${Number(p.cash_pct || 0).toFixed(1)}% reserve`],
+        ["Live P&amp;L", `<span class="${pnlCls}">${fmtMoney(m.live_pnl_usd, true)}</span>`, fmtPct(m.live_pnl_pct)],
+        ["Live Drawdown", `-${Number(sc.live_dd_pct || 0).toFixed(2)}%`, `vs -${sc.kill_switch_dd_pct || 10}% kill-switch`],
+        ["Slippage Audit", slipStr, sc.audited_fills_count ? `${sc.audited_fills_count} fill(s) audited` : "Pending broker fills"],
+        ["Last Updated", shortUtc(m.last_updated_utc), `Signal: ${esc(m.signal_date || "—")}`]
+      ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value" style="font-size:1.25rem;">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      document.getElementById("sleeve-alloc-sub").textContent = `${esc(m.broker_note || "")}`;
+      document.getElementById("sleeve-inv-label").textContent = `Active Invested vs. ${p.cash_label || "Cash"}`;
+      document.getElementById("sleeve-split-label").textContent = `${Number(p.invested_pct || 0).toFixed(1)}% / ${Number(p.cash_pct || 0).toFixed(1)}%`;
+      document.getElementById("sleeve-split-bar").style.width = `${Math.max(0, Math.min(100, Number(p.invested_pct || 0)))}%`;
+
+      const splits = p.sleeve_split || [];
+      document.getElementById("sleeve-budget-label").textContent = m.id === "crypto" ? "Sleeve Target Budget (When BTC Bull)" : "Current Sleeve Composition";
+      document.getElementById("sleeve-budget-note").textContent = splits.map((s) => `${Number(s.pct || 0).toFixed(0)}% ${s.label}`).join(" / ");
+      document.getElementById("sleeve-budget-bar").innerHTML = splits.map((s) => `<div style="width:${Math.max(0, Math.min(100, Number(s.pct || 0)))}%;background:${s.color};height:100%;" title="${esc(s.label)}"></div>`).join("");
+
+      document.getElementById("sleeve-holds-tbody").innerHTML = (p.holdings || []).length
+        ? p.holdings.map((h) => `<tr>
+            <td class="mono"><strong>${esc(h.symbol)}</strong></td>
+            <td>${esc(h.group)}</td>
+            <td class="num">${esc(h.qty || "—")}</td>
+            <td class="num">${fmtMoney(h.notional_usd)}</td>
+            <td class="num">${Number(h.weight_pct || 0).toFixed(2)}%</td>
+            <td><span class="pill ${badgeCls(h.status)}">${esc(h.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">100% ${esc(p.cash_label || "Cash")} — defensively parked.</td></tr>`;
+
+      document.getElementById("sleeve-tx-tbody").innerHTML = (p.transactions || []).length
+        ? p.transactions.map((t) => `<tr>
+            <td class="mono">${esc(t.date)}</td>
+            <td><span class="pill ${badgeCls(t.type)}">${esc(t.type)}</span></td>
+            <td><span class="pill ${badgeCls(t.regime)}">${esc(t.regime)}</span></td>
+            <td class="num">${fmtMoney(t.equity_usd)}</td>
+            <td class="num">${Number(t.exposure_pct || 0).toFixed(1)}%</td>
+            <td style="font-size:0.75rem;color:#cbd5e1;">${esc(t.details)}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No ledger entries yet.</td></tr>`;
+
+      // Scorecard Pane
+      const wfCls = (sc.wf_return_pct || 0) >= 0 ? "pos" : "neg";
+      document.getElementById("sleeve-score-kpis").innerHTML = [
+        ["Walk-Forward Return", `<span class="${wfCls}">${fmtPct(sc.wf_return_pct)}</span>`, `${fmtMoney(sc.wf_pnl_usd, true)} on $5k`],
+        ["Sharpe / Sortino", `${sc.sharpe != null ? sc.sharpe.toFixed(2) : "—"}`, `Sortino ${sc.sortino != null ? sc.sortino.toFixed(2) : "—"}`],
+        ["Profit Factor", `${sc.profit_factor != null ? sc.profit_factor.toFixed(2) : "—"}`, `WF NAV ${fmtMoney(sc.wf_nav_usd)}`],
+        ["Max DD vs Kill-Switch", `-${Number(sc.max_dd_pct || 0).toFixed(2)}%`, `Kill-switch: -${sc.kill_switch_dd_pct || 10}%`],
+        ["Actual Slippage", sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : "—", sc.net_friction_cushion_bps != null ? `Cushion +${Number(sc.net_friction_cushion_bps).toFixed(2)} bps` : "Modeled 25 bps/side"]
+      ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value" style="font-size:1.25rem;">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      const gateEl = document.getElementById("sleeve-gate-panel");
+      if (sc.graduation_gate) {
+        const mr = sc.graduation_gate;
+        gateEl.style.display = "block";
+        gateEl.innerHTML = `
+          <div class="panel-header">
+            <div>
+              <h2>🔒 Meme Graduation Gate (Locked PAPER_ONLY)</h2>
+              <p class="panel-sub">${esc(mr.note || "Requires >=30 live paper closed trades & PF >= 1.50 before graduation review.")}</p>
+            </div>
+            <span class="pill meme-lock">MEME_MODE: PAPER_ONLY</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="meter-block">
+              <div class="meter-label"><span>Live Paper Closed Trades</span><span class="mono">${mr.live_closed_trades ?? 0} / ${mr.target_closed_trades ?? 30}</span></div>
+              <div class="meter-track"><div class="meter-fill warn" style="width:${mr.live_trades_progress_pct ?? 0}%"></div></div>
+              <div class="panel-sub">Backtest baseline: ${mr.backtest_closed_trades ?? 0} / 30 closed trades</div>
+            </div>
+            <div class="meter-block">
+              <div class="meter-label"><span>Profit Factor Gate</span><span class="mono">Live: ${mr.live_pf != null ? mr.live_pf.toFixed(2) : "—"} • Target ≥ ${(mr.target_pf ?? 1.5).toFixed(2)}</span></div>
+              <div class="meter-track"><div class="meter-fill ok" style="width:${Math.min(100, ((mr.backtest_pf ?? 0) / (mr.target_pf ?? 1.5)) * 100).toFixed(1)}%"></div></div>
+              <div class="panel-sub">Backtest PF: ${mr.backtest_pf != null ? mr.backtest_pf.toFixed(2) : "—"}</div>
+            </div>
+          </div>`;
+      } else {
+        gateEl.style.display = "none";
+        gateEl.innerHTML = "";
+      }
+
+      document.getElementById("sleeve-score-sub").textContent = `Walk-forward window: ${sc.eval_window || "—"}`;
+      document.getElementById("sleeve-bench-tbody").innerHTML = (sc.benchmarks || []).map((b) => `<tr>
+        <td><strong>${esc(b.name)}</strong></td>
+        <td class="num ${(b.return_pct || 0) >= 0 ? "pos" : "neg"}">${fmtPct(b.return_pct)}</td>
+        <td class="num">${b.net_pnl_usd != null ? fmtMoney(b.net_pnl_usd, true) : "—"}</td>
+        <td class="num">${b.max_dd_pct != null ? `-${Number(b.max_dd_pct).toFixed(2)}%` : "—"}</td>
+        <td class="num">${b.sharpe != null ? Number(b.sharpe).toFixed(2) : "—"}</td>
+        <td class="num">${b.sortino != null ? Number(b.sortino).toFixed(2) : "—"}</td>
+        <td class="num">${b.profit_factor != null ? Number(b.profit_factor).toFixed(2) : "—"}</td>
+        <td class="num">${b.trades != null ? esc(b.trades) : "—"}</td>
+        <td style="font-size:0.73rem;color:var(--muted);">${esc(b.note || "")}</td>
+      </tr>`).join("");
+
+      // Decisions Pane
+      renderSleeveDecisions();
+
+      // Market Context Pane
+      document.getElementById("sleeve-ctx-kpis").innerHTML = (ctx.indicators || []).map((ind) => {
+        const cls = ind.tone === "ok" ? "pos" : ind.tone === "crit" ? "neg" : ind.tone === "warn" ? "warn-text" : "accent-text";
+        return `<div class="kpi-card"><div class="kpi-label">${esc(ind.label)}</div><div class="kpi-value ${cls}" style="font-size:1.15rem;">${esc(ind.value)}</div><div class="kpi-sub">${esc(ind.sub || "")}</div></div>`;
+      }).join("");
+
+      document.getElementById("sleeve-news-sub").textContent = ctx.feed_status === "OK"
+        ? `Live headlines fetched ${shortUtc(ctx.fetched_at_utc)}`
+        : (ctx.fallback_note || `Snapshot fallback @ ${shortUtc(ctx.fetched_at_utc)}`);
+      document.getElementById("sleeve-news-list").innerHTML = (ctx.news || []).length
+        ? ctx.news.map((n) => `<a class="news-item" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(n.title)}</span><span class="news-meta">${esc(n.source || "News")}</span></a>`).join("")
+        : `<div class="callout" style="margin:0;"><span>${esc(ctx.fallback_note || "No live headlines available — official macro calendars linked.")}</span></div>`;
+
+      document.getElementById("sleeve-cal-links").innerHTML = `<div class="cal-links">` +
+        (ctx.upcoming_events || []).map((c) => `<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">📅 ${esc(c.label)}</a>`).join("") +
+        `</div>`;
+      document.getElementById("sleeve-ctx-foot").textContent = ctx.regime_summary || "";
+
+      switchSleeveSubTab(activeSleeveSubTab);
+    }
+
+    function renderSleeveDecisions() {
+      const slv = (DATA.multi_asset?.sleeves || {})[activeSleeveId];
+      const tbody = document.getElementById("sleeve-dec-tbody");
+      if (!slv || !tbody) return;
+      const all = slv.decisions || [];
+      const q = (document.getElementById("sleeve-dec-search")?.value || "").trim().toLowerCase();
+      const mode = document.getElementById("sleeve-dec-filter")?.value || "ALL";
+      const rows = all.filter((r) => {
+        if (mode !== "ALL" && r.status !== mode) return false;
+        if (q) {
+          const hay = `${r.symbol} ${r.group} ${r.status} ${r.verdict} ${(r.reason_codes || []).join(" ")} ${r.detail || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const selCnt = all.filter((r) => r.status === "SELECTED").length;
+      const qCnt = all.filter((r) => r.status === "QUEUED").length;
+      const rejCnt = all.filter((r) => r.status === "REJECTED").length;
+      const titleMap = {
+        us_equities: "US Equities V4.5 — Signals & Selection Funnel (51)",
+        commodities: "Commodities V1.0 — RF + 100d SMA Dual Gate & SGOV Park (16)",
+        crypto: "Crypto 2-Sleeve V1.0 — Token Decisions Funnel"
+      };
+      document.getElementById("sleeve-dec-title").textContent = titleMap[activeSleeveId] || "Screening Funnel & Decisions";
+      document.getElementById("sleeve-dec-sub").textContent =
+        `Showing ${rows.length} of ${all.length} evaluated • Selected: ${selCnt} • Queued/Ref: ${qCnt} • Rejected: ${rejCnt}`;
+
+      tbody.innerHTML = rows.map((r) => `<tr>
+        <td class="mono"><strong>${esc(r.symbol)}</strong></td>
+        <td>${esc(r.group)}</td>
+        <td><span class="pill ${badgeCls(r.status)}">${esc(r.status)}</span></td>
+        <td class="num">${esc(r.score_label || r.score)}</td>
+        <td class="num">${esc(r.price_fmt)}</td>
+        <td style="font-size:0.74rem;color:#cbd5e1;white-space:nowrap;">${esc(r.metric_1 || "")}${r.metric_2 ? `<div style="color:var(--dim);font-size:0.68rem;">${esc(r.metric_2)}</div>` : ""}</td>
+        <td class="num">${Number(r.target_wt_pct || 0) > 0 ? `${Number(r.target_wt_pct).toFixed(2)}%` : "—"}</td>
+        <td>
+          <div class="reason-chips">${(r.reason_codes || [r.reason_code]).map((c) => `<span class="rcode ${rcodeCls(c)}">${esc(c)}</span>`).join("")}</div>
+          ${r.detail ? `<div style="font-size:0.71rem;color:var(--muted);margin-top:3px;">${esc(r.detail)}</div>` : ""}
+        </td>
+      </tr>`).join("");
     }
 
     function renderMultiAssetStrip() {
@@ -1370,9 +1841,9 @@
         const posSummary = (e.open_positions || []).length
           ? e.open_positions.slice(0, 4).map((p) => {
               const uplHtml = p.unrealized_pl != null
-                ? `<span class="${Number(p.unrealized_pl) >= 0 ? "pos" : "neg"}">${fmtMoney(p.unrealized_pl, true)}${p.unrealized_pl_pct != null ? ` (${fmtPct(p.unrealized_pl_pct, 1)})` : ""}</span>`
-                : `<span>${Number(p.weight_pct).toFixed(1)}%</span>`;
-              return `<div class="engine-mini-row"><span>${esc(p.symbol)} <span style="color:var(--dim)">(${esc(p.status)})</span></span><span>${Number(p.weight_pct).toFixed(1)}% • ${uplHtml}</span></div>`;
+                ? ` • <span class="${Number(p.unrealized_pl) >= 0 ? "pos" : "neg"}">${fmtMoney(p.unrealized_pl, true)}${p.unrealized_pl_pct != null ? ` (${fmtPct(p.unrealized_pl_pct, 1)})` : ""}</span>`
+                : "";
+              return `<div class="engine-mini-row"><span>${esc(p.symbol)} <span style="color:var(--dim)">(${esc(p.status)})</span></span><span>${Number(p.weight_pct).toFixed(1)}%${uplHtml}</span></div>`;
             }).join("")
           : `<div class="engine-mini-row" style="color:var(--dim);"><span>100% ${esc(e.cash_label)}</span><span>Defensively parked</span></div>`;
 
@@ -1386,7 +1857,7 @@
         return `<article class="engine-card ${cardCls}">
           <div class="engine-head">
             <div>
-              <h3 class="engine-name">${esc(e.name)}</h3>
+              <h3 class="engine-name engine-link-title" data-open-sleeve="${esc(e.id)}">${esc(e.name)}</h3>
               <p class="engine-sub">${esc(e.subtitle)}</p>
             </div>
             <div class="engine-badges">
@@ -1397,7 +1868,7 @@
 
           <div class="engine-bal-row">
             <div>
-              <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Isolated Mock Balance</div>
+              <div style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Isolated $5k Mock Balance</div>
               <div class="engine-bal">${fmtMoney(balDisplay)}</div>
             </div>
             <div style="text-align:right;">
@@ -1434,8 +1905,17 @@
             ${posSummary}
             <div style="font-size:0.68rem;color:var(--cyan);margin-top:2px;">Orders: ${esc(ordNote)}</div>
           </div>
+
+          <div class="engine-cta">
+            <span style="font-size:0.68rem;color:var(--dim);">Portfolio • Scorecard • Decisions • Context</span>
+            <button class="btn primary" type="button" data-open-sleeve="${esc(e.id)}">Open 4-Tab Module →</button>
+          </div>
         </article>`;
       }).join("");
+
+      el.querySelectorAll("[data-open-sleeve]").forEach((node) =>
+        node.addEventListener("click", () => openSleeve(node.dataset.openSleeve, "portfolio"))
+      );
     }
 
     function convColor(c) {
@@ -1594,7 +2074,7 @@
       const shCls = kpis.sharpe == null ? "" : kpis.sharpe >= 0 ? "pos" : "neg";
 
       const cards = [
-        ["Current Paper NAV", fmtMoney(kpis.current_nav), `Started at ${fmtMoney(meta.initial_capital)}`],
+        ["Walk-Forward NAV", fmtMoney(kpis.current_nav), `WF backtest from ${fmtMoney(meta.initial_capital)} (not live equity)`],
         ["Net P&L & Return", `<span class="${retCls}">${fmtMoney(kpis.total_pnl_usd, true)}</span>`, `<span class="${retCls}">${fmtPct(kpis.v4_return_pct)}</span> vs ${meta.benchmark} ${fmtPct(kpis.benchmark_return_pct)}`],
         ["Max Drawdown", `<span class="${kpis.max_drawdown_pct >= 10 ? "neg" : "warn-text"}">-${kpis.max_drawdown_pct.toFixed(2)}%</span>`, kpis.halted ? `HALTED: ${esc(kpis.halt_reason)}` : "Within -10% safety stop"],
         ["Sharpe / Vol", `<span class="${shCls}">${kpis.sharpe != null ? kpis.sharpe.toFixed(2) : "N/A"}</span>`, `Sortino ${kpis.sortino != null ? kpis.sortino.toFixed(2) : "N/A"} • Vol ${kpis.annual_vol_pct.toFixed(1)}%`],
@@ -1828,80 +2308,66 @@
         document.getElementById("stress-note").innerHTML =
           `<strong>2x Stress (${s.one_way_cost_bps.toFixed(0)} bps/side):</strong> Gemini AI <span class="${s.v4_return_pct >= 0 ? "pos" : "neg"}">${fmtPct(s.v4_return_pct)}</span> (DD -${s.v4_drawdown_pct.toFixed(2)}%, Fee ${fmtMoney(s.v4_cost_paid)}) vs. ${DATA.meta.benchmark} ${fmtPct(s.benchmark_return_pct)}.`;
       }
-    }
 
-    function renderSignalsView() {
-      const sm = DATA.latest_signals_meta;
-      const banner = document.getElementById("signal-banner");
-      banner.className = `callout ${sm.bear_filter_active ? "bear" : "bull"}`;
-      banner.innerHTML = sm.bear_filter_active
-        ? `<div><strong>🛡 Bear-Regime Safety Gate Active (${esc(sm.signal_date)}):</strong> ${esc(DATA.meta.benchmark)} is below its 100-day trend threshold. Model suppresses all entries and holds <strong>100% paper cash</strong>.</div><span class="pill crit">0 ACTIVE BUYS</span>`
-        : `<div><strong>✅ Active Signal Session (${esc(sm.signal_date)}):</strong> Regime is <strong>${esc(sm.regime.toUpperCase())}</strong>. <strong>${sm.buy_candidates_count}</strong> paper buy candidate(s) targeting <strong>${sm.gross_target_weight_pct.toFixed(1)}%</strong> gross exposure.</div><span class="pill ok">${sm.buy_candidates_count} BUYS</span>`;
-
-      document.getElementById("sig-date").textContent = sm.signal_date;
-      document.getElementById("sig-sub").textContent = `Trained ≤ ${sm.train_last_decision} • Label end ≤ ${sm.last_label_end} • Strict 20d embargo verified`;
-
-      const secSel = document.getElementById("sig-sector");
-      if (secSel.options.length <= 1) {
-        [...new Set(DATA.signals.map((s) => s.sector))].sort().forEach((sec) => {
-          const o = document.createElement("option"); o.value = sec; o.textContent = sec; secSel.appendChild(o);
-        });
+      // Cross-Sleeve Performance Comparison (isolated $5k each)
+      const csBody = document.getElementById("pnl-cross-sleeve-tbody");
+      if (csBody) {
+        const order = DATA.multi_asset?.sleeve_order || ["us_equities", "commodities", "crypto"];
+        const sleeves = DATA.multi_asset?.sleeves || {};
+        csBody.innerHTML = order.map((sid) => {
+          const slv = sleeves[sid];
+          if (!slv) return "";
+          const m = slv.meta || {};
+          const sc = slv.scorecard || {};
+          const pnlCls2 = (m.live_pnl_usd || 0) > 0 ? "pos" : (m.live_pnl_usd || 0) < 0 ? "neg" : "";
+          const wfCls2 = (sc.wf_return_pct || 0) >= 0 ? "pos" : "neg";
+          return `<tr>
+            <td><strong>${esc(m.name)}</strong>${m.meme_mode ? ` <span class="pill meme-lock" style="padding:1px 6px;font-size:0.63rem;">MEME PAPER</span>` : ""}</td>
+            <td><span class="pill ${badgeCls(m.regime)}">${esc(m.regime)}</span></td>
+            <td><span class="pill ${badgeCls(m.health)}">${esc(m.health)}</span></td>
+            <td class="num">${fmtMoney(m.isolated_nav_usd)}</td>
+            <td class="num ${pnlCls2}">${fmtMoney(m.live_pnl_usd, true)} (${fmtPct(m.live_pnl_pct)})</td>
+            <td class="num ${wfCls2}">${fmtPct(sc.wf_return_pct)}</td>
+            <td class="num">-${Number(sc.max_dd_pct || 0).toFixed(2)}% / -${sc.kill_switch_dd_pct || 10}%</td>
+            <td class="num">${sc.sharpe != null ? sc.sharpe.toFixed(2) : "—"} / ${sc.sortino != null ? sc.sortino.toFixed(2) : "—"}</td>
+            <td class="num">${sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)}` : "—"}</td>
+            <td><button class="btn" type="button" data-pnl-open="${esc(sid)}" style="padding:4px 9px;font-size:0.72rem;">Open →</button></td>
+          </tr>`;
+        }).join("");
+        csBody.querySelectorAll("[data-pnl-open]").forEach((b) =>
+          b.addEventListener("click", () => openSleeve(b.dataset.pnlOpen, "scorecard"))
+        );
       }
-      const actSel = document.getElementById("sig-action");
-      if (actSel.options.length <= 1) {
-        [...new Set(DATA.signals.map((s) => s.action))].sort().forEach((act) => {
-          const o = document.createElement("option"); o.value = act; o.textContent = act; actSel.appendChild(o);
-        });
+
+      // Modeled-vs-Actual Alpaca Paper Slippage
+      const sl = DATA.multi_asset?.slippage_summary || { fills: [], matched_count: 0 };
+      const slKpis = document.getElementById("pnl-slip-kpis");
+      const slBody = document.getElementById("pnl-slip-tbody");
+      if (slKpis && slBody) {
+        const vw = Number(sl.vw_slippage_bps || 0);
+        const cushion = Number(sl.net_friction_cushion_bps ?? 25);
+        const totUsd = Number(sl.total_slippage_usd || 0);
+        slKpis.innerHTML = [
+          ["Filled Orders Audited", sl.matched_count || 0, `Total Notional ${fmtMoney(sl.total_notional || 0)}`],
+          ["VW Slippage (bps)", `<span class="${vw <= 0 ? "pos" : vw <= 25 ? "warn-text" : "neg"}">${vw >= 0 ? "+" : ""}${vw.toFixed(2)} bps</span>`, "+ = adverse, − = improvement"],
+          ["Total Slippage ($)", `<span class="${totUsd <= 0 ? "pos" : "neg"}">${fmtMoney(totUsd, true)}</span>`, "vs modeled reference open/close"],
+          ["Friction Cushion", `<span class="${cushion >= 0 ? "pos" : "neg"}">${cushion >= 0 ? "+" : ""}${cushion.toFixed(2)} bps</span>`, `Modeled fee ${(sl.modeled_fee_bps ?? 25).toFixed(0)} bps/side`]
+        ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+        document.getElementById("pnl-slip-sub").textContent = sl.modeled_reference_note || "Modeled-vs-actual Alpaca Paper fill slippage.";
+        slBody.innerHTML = (sl.fills || []).length
+          ? sl.fills.map((f) => `<tr>
+              <td>${esc(f.engine || "Alpaca")}</td>
+              <td class="mono"><strong>${esc(f.symbol)}</strong></td>
+              <td><span class="pill ${f.side === "BUY" ? "ok" : "warn"}">${esc(f.side)}</span></td>
+              <td class="num">${esc(f.actual_qty)}</td>
+              <td class="num">${fmtMoney(f.modeled_price)}</td>
+              <td class="num">${fmtMoney(f.actual_price)}</td>
+              <td class="num ${f.slippage_bps <= 0 ? "pos" : "neg"}">${f.slippage_bps >= 0 ? "+" : ""}${Number(f.slippage_bps).toFixed(2)}</td>
+              <td class="num ${(f.slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(f.slippage_usd || 0, true)}</td>
+              <td class="num ${f.vs_modeled_fee_bps <= 0 ? "pos" : "neg"}">${f.vs_modeled_fee_bps >= 0 ? "+" : ""}${Number(f.vs_modeled_fee_bps).toFixed(2)}</td>
+            </tr>`).join("")
+          : `<tr><td colspan="9" style="text-align:center;color:var(--muted);">No filled Alpaca Paper orders matched yet.</td></tr>`;
       }
-      renderSignalsTable();
-
-      document.getElementById("recent-trades-tbody").innerHTML = DATA.recent_trades.length
-        ? DATA.recent_trades.map((r) => `<tr>
-            <td class="mono">${esc(r.date)}</td>
-            <td><span class="pill ${badgeCls(r.action_type)}">${esc(r.action_type)}</span></td>
-            <td class="num">${r.turnover_pct.toFixed(1)}%</td>
-            <td class="num">${fmtMoney(r.friction_paid)}</td>
-            <td class="num ${r.daily_pnl_usd >= 0 ? "pos" : "neg"}">${fmtMoney(r.daily_pnl_usd, true)}</td>
-            <td>${esc(r.trade_details)}</td>
-          </tr>`).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No executed rebalance events yet.</td></tr>`;
-    }
-
-    function renderSignalsTable() {
-      const q = document.getElementById("sig-search").value.trim().toLowerCase();
-      const sec = document.getElementById("sig-sector").value;
-      const act = document.getElementById("sig-action").value;
-      const filtered = DATA.signals.filter((r) => {
-        if (sec && r.sector !== sec) return false;
-        if (act && r.action !== act) return false;
-        if (q && !r.symbol.toLowerCase().includes(q) && !r.sector.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      filtered.sort((a, b) => {
-        const av = a[sigSortKey], bv = b[sigSortKey];
-        if (av == null && bv == null) return 0;
-        if (av == null) return 1;
-        if (bv == null) return -1;
-        return typeof av === "string" ? av.localeCompare(bv) * sigSortDir : (av - bv) * sigSortDir;
-      });
-      document.getElementById("sig-count").textContent = `${filtered.length} / ${DATA.signals.length}`;
-      document.getElementById("signals-tbody").innerHTML = filtered.map((r) => {
-        const pct = r.rf_probability != null ? Math.max(0, Math.min(100, r.rf_probability * 100)) : 0;
-        const probHtml = r.rf_probability != null
-          ? `<div class="prob-bar-wrap"><div class="prob-bar"><div class="prob-fill" style="width:${pct.toFixed(1)}%"></div></div><span>${r.rf_probability.toFixed(4)}</span></div>`
-          : "N/A";
-        return `<tr>
-          <td class="mono"><strong>${esc(r.symbol)}</strong></td>
-          <td>${esc(r.sector)}</td>
-          <td class="num">${fmtMoney(r.close)}</td>
-          <td class="num">${probHtml}</td>
-          <td class="num">${r.target_weight_pct.toFixed(2)}%</td>
-          <td class="num">${fmtMoney(r.paper_target_dollars)}</td>
-          <td><span class="pill ${badgeCls(r.action)}">${esc(r.action)}</span></td>
-          <td class="num ${(r.r20_pct ?? 0) >= 0 ? "pos" : "neg"}">${fmtPct(r.r20_pct)}</td>
-          <td class="num">${r.vol20_ann_pct != null ? `${r.vol20_ann_pct.toFixed(1)}%` : "N/A"}</td>
-        </tr>`;
-      }).join("");
     }
 
     function renderLedgerView() {
@@ -1913,6 +2379,18 @@
         ["Cumulative Friction", fmtMoney(p.total_friction_usd), `${DATA.meta.one_way_cost_bps.toFixed(0)} bps fee+slippage/side`],
         ["Bear Sessions Filtered", DATA.meta.bear_days_filtered, "Automatically flattened to cash"]
       ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+      const sl = DATA.multi_asset?.slippage_summary;
+      const strip = document.getElementById("ledger-slip-strip");
+      if (strip) {
+        if (sl && sl.matched_count > 0) {
+          strip.innerHTML = `<strong>Alpaca Paper Slippage Audit (${sl.matched_count} filled):</strong> ` +
+            `<span class="mono ${sl.vw_slippage_bps <= 0 ? "pos" : "warn-text"}">VW ${sl.vw_slippage_bps >= 0 ? "+" : ""}${Number(sl.vw_slippage_bps).toFixed(2)} bps</span> • ` +
+            `<span class="mono ${(sl.total_slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(sl.total_slippage_usd || 0, true)} USD</span> • ` +
+            `<span class="mono ${sl.net_friction_cushion_bps >= 0 ? "pos" : "neg"}">Cushion ${sl.net_friction_cushion_bps >= 0 ? "+" : ""}${Number(sl.net_friction_cushion_bps).toFixed(2)} bps vs 25 bps fee</span>`;
+        } else {
+          strip.innerHTML = `<strong>Alpaca Paper Slippage Audit:</strong> <span style="color:var(--muted);">Awaiting filled Alpaca Paper orders.</span>`;
+        }
+      }
       renderLedgerTable();
     }
 
@@ -2040,6 +2518,12 @@
     }
 
     async function refreshLiveData(silent = false) {
+      if (!silent && "caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        } catch (e) {}
+      }
       if (SUPABASE_CFG.privateMode) {
         return loadFromSupabase(silent);
       }
@@ -2048,7 +2532,7 @@
         return;
       }
       try {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`./data.json?v=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const fresh = await res.json();
         if (fresh?.meta?.execution_mode === "PAPER_ONLY") {
@@ -2123,7 +2607,7 @@
 
     // Bind events
     document.querySelectorAll(".tab-btn, .m-tab").forEach((b) =>
-      b.addEventListener("click", () => switchTab(b.dataset.tab))
+      b.addEventListener("click", () => switchTab(b.dataset.tab, b.dataset.sleeve || null))
     );
     document.querySelectorAll("#range-group .seg-btn").forEach((b) =>
       b.addEventListener("click", () => {
@@ -2137,17 +2621,6 @@
         b.classList.add("active"); eqMode = b.dataset.mode; renderEquityChart();
       })
     );
-    ["sig-search", "sig-sector", "sig-action"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", renderSignalsTable)
-    );
-    document.querySelectorAll("thead th.sortable").forEach((th) =>
-      th.addEventListener("click", () => {
-        const k = th.dataset.sort;
-        if (sigSortKey === k) sigSortDir *= -1;
-        else { sigSortKey = k; sigSortDir = ["symbol", "sector", "action"].includes(k) ? 1 : -1; }
-        renderSignalsTable();
-      })
-    );
     document.querySelectorAll("#ledger-chips .chip").forEach((c) =>
       c.addEventListener("click", () => {
         document.querySelectorAll("#ledger-chips .chip").forEach((x) => x.classList.remove("active"));
@@ -2159,6 +2632,13 @@
     document.getElementById("ins-search").addEventListener("input", renderInsightsTable);
     document.getElementById("ins-sort").addEventListener("change", renderInsightsTable);
     document.getElementById("btn-ins-all").addEventListener("click", () => { insShowAll = !insShowAll; renderInsightsTable(); });
+    document.querySelectorAll("#sleeve-subtabs .subtab-btn").forEach((b) =>
+      b.addEventListener("click", () => switchSleeveSubTab(b.dataset.sleeveTab))
+    );
+    document.getElementById("sleeve-dec-search").addEventListener("input", renderSleeveDecisions);
+    document.getElementById("sleeve-dec-filter").addEventListener("change", renderSleeveDecisions);
+    document.getElementById("badge-health").style.cursor = "pointer";
+    document.getElementById("badge-health").addEventListener("click", () => switchTab("health"));
     document.getElementById("btn-export-csv").addEventListener("click", exportLedgerCsv);
     document.getElementById("btn-refresh").addEventListener("click", () => refreshLiveData(false));
 

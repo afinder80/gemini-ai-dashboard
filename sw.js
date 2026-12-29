@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gemini-ai-trade-v4';
+const CACHE_NAME = 'gemini-ai-trade-v7';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -27,15 +27,22 @@ self.addEventListener('fetch', (event) => {
   ) {
     return;
   }
+  const isJsonFeed = url.pathname.endsWith('.json') && !url.pathname.endsWith('/manifest.json');
   const isNetworkFirst =
     event.request.mode === 'navigate' ||
-    url.pathname.endsWith('/data.json') ||
+    isJsonFeed ||
     url.pathname.endsWith('/index.html') ||
     url.pathname === '/' ||
     url.pathname.endsWith('/');
   if (isNetworkFirst) {
+    let fetchTarget = url.href;
+    if (isJsonFeed) {
+      const fetchUrl = new URL(url.href);
+      fetchUrl.searchParams.set('v', String(Date.now()));
+      fetchTarget = fetchUrl.href;
+    }
     event.respondWith(
-      fetch(url.href, { cache: 'no-cache' })
+      fetch(fetchTarget, { cache: isJsonFeed ? 'no-store' : 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const clone = res.clone();
