@@ -54,17 +54,17 @@
         var(--bg);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 112px;
     }
 
     @media (min-width: 900px) {
-      body { padding-bottom: 36px; }
+      body { padding-bottom: 84px; }
     }
 
     .shell {
       max-width: 1420px;
       margin: 0 auto;
-      padding: 18px 16px 28px;
+      padding: 18px 16px 96px;
     }
 
     /* Header */
@@ -835,7 +835,7 @@
     .panel, .kpi-card, .engine-card, .callout, .indicators-bar { min-width: 0; max-width: 100%; }
     .table-wrap { max-width: 100%; }
     @media (max-width: 640px) {
-      .shell { padding: 12px 10px 24px; }
+      .shell { padding: 12px 10px 104px; }
       .topbar { padding: 12px 14px; }
       .brand-title { font-size: 1.02rem; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -1735,14 +1735,37 @@
       renderSleeveDecisions();
 
       // Market Context Pane
-      document.getElementById("sleeve-ctx-kpis").innerHTML = (ctx.indicators || []).map((ind) => {
+      const liveEng = (DATA.multi_asset?.engines || []).find((e) => e.id === m.id);
+      const liveNavVal = liveEng?.live_balance ?? m.isolated_nav_usd;
+      const livePnlVal = liveEng?.live_pnl_usd ?? m.live_pnl_usd ?? 0;
+      let hasBrokerInd = false;
+      const ctxIndicators = (ctx.indicators || []).map((ind) => {
+        if (String(ind.label || "").toLowerCase() === "broker sub-account") {
+          hasBrokerInd = true;
+          return {
+            ...ind,
+            value: fmtMoney(liveNavVal),
+            tone: Number(livePnlVal) >= 0 ? "ok" : "crit",
+          };
+        }
+        return ind;
+      });
+      if (!hasBrokerInd && liveNavVal != null) {
+        ctxIndicators.push({
+          label: "Broker Sub-Account",
+          value: fmtMoney(liveNavVal),
+          sub: m.id === "crypto" ? "Isolated $5k USDT paper ledger" : "Isolated $5k cap (Alpaca Paper)",
+          tone: Number(livePnlVal) >= 0 ? "ok" : "crit",
+        });
+      }
+      document.getElementById("sleeve-ctx-kpis").innerHTML = ctxIndicators.map((ind) => {
         const cls = ind.tone === "ok" ? "pos" : ind.tone === "crit" ? "neg" : ind.tone === "warn" ? "warn-text" : "accent-text";
         return `<div class="kpi-card"><div class="kpi-label">${esc(ind.label)}</div><div class="kpi-value ${cls}" style="font-size:1.15rem;">${esc(ind.value)}</div><div class="kpi-sub">${esc(ind.sub || "")}</div></div>`;
       }).join("");
 
       document.getElementById("sleeve-news-sub").textContent = ctx.feed_status === "OK"
         ? `Live headlines fetched ${shortUtc(ctx.fetched_at_utc)}`
-        : (ctx.fallback_note || `Snapshot fallback @ ${shortUtc(ctx.fetched_at_utc)}`);
+        : `Snapshot fallback • ${shortUtc(ctx.fetched_at_utc)}`;
       document.getElementById("sleeve-news-list").innerHTML = (ctx.news || []).length
         ? ctx.news.map((n) => `<a class="news-item" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(n.title)}</span><span class="news-meta">${esc(n.source || "News")}</span></a>`).join("")
         : `<div class="callout" style="margin:0;"><span>${esc(ctx.fallback_note || "No live headlines available — official macro calendars linked.")}</span></div>`;

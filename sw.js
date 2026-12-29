@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gemini-ai-trade-v7';
+const CACHE_NAME = 'gemini-ai-trade-v8';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
