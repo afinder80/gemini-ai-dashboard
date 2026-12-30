@@ -1483,11 +1483,12 @@
     let deferredInstallPrompt = null;
 
     const fmtMoney = (n, signed = false) => {
-      if (n == null || !Number.isFinite(Number(n))) return "N/A";
+      if (n == null || !Number.isFinite(Number(n))) return "UNKNOWN";
       const val = Number(n);
       const sign = signed && val > 0 ? "+" : val < 0 ? "-" : "";
       return `${sign}$${Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     };
+    const fmtUnknown = (label = "UNKNOWN") => `<span class="warn-text">${esc(label)}</span>`;
     const fmtPct = (n, digits = 2, signed = true) => {
       if (n == null || !Number.isFinite(Number(n))) return "N/A";
       const val = Number(n);
@@ -1637,13 +1638,18 @@
 
       // Portfolio Pane
       const pnlCls = (m.live_pnl_usd || 0) > 0 ? "pos" : (m.live_pnl_usd || 0) < 0 ? "neg" : "";
-      const slipStr = sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : "—";
+      const hasLiveDd = sc.live_dd_pct != null && Number.isFinite(Number(sc.live_dd_pct));
+      const hasSlip = (sc.audited_fills_count || 0) > 0 && sc.slippage_bps != null && Number.isFinite(Number(sc.slippage_bps));
+      const slipStr = hasSlip ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : fmtUnknown("UNKNOWN");
+      const slipSub = hasSlip
+        ? `${sc.audited_fills_count} fill(s) • ${sc.unmatched_modeled_count || 0}M/${sc.unmatched_actual_count || 0}B unmatched`
+        : `— (Unreconciled • ${sc.unmatched_modeled_count || 0}M/${sc.unmatched_actual_count || 0}B unmatched)`;
       document.getElementById("sleeve-port-kpis").innerHTML = [
         ["Isolated NAV", fmtMoney(m.isolated_nav_usd), `Start ${fmtMoney(m.starting_capital_usd)} (do not sum)`],
         [esc(p.cash_label || "Cash"), fmtMoney(p.cash_usd), `${Number(p.cash_pct || 0).toFixed(1)}% reserve`],
         ["Live P&amp;L", `<span class="${pnlCls}">${fmtMoney(m.live_pnl_usd, true)}</span>`, fmtPct(m.live_pnl_pct)],
-        ["Live Drawdown", `-${Number(sc.live_dd_pct || 0).toFixed(2)}%`, `vs -${sc.kill_switch_dd_pct || 10}% kill-switch`],
-        ["Slippage Audit", slipStr, sc.audited_fills_count ? `${sc.audited_fills_count} fill(s) audited` : "Pending broker fills"],
+        ["Live Drawdown", hasLiveDd ? `-${Number(sc.live_dd_pct).toFixed(2)}%` : fmtUnknown("UNKNOWN"), hasLiveDd ? `vs -${sc.kill_switch_dd_pct || 10}% kill-switch` : "— (Unreconciled)"],
+        ["Slippage Audit", slipStr, slipSub],
         ["Last Updated", shortUtc(m.last_updated_utc), `Signal: ${esc(m.signal_date || "—")}`]
       ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value" style="font-size:1.25rem;">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
 
@@ -1681,12 +1687,17 @@
 
       // Scorecard Pane
       const wfCls = (sc.wf_return_pct || 0) >= 0 ? "pos" : "neg";
+      const hasRealized = sc.lifetime_realized_pnl_usd != null && Number.isFinite(Number(sc.lifetime_realized_pnl_usd));
+      const realizedVal = hasRealized ? fmtMoney(sc.lifetime_realized_pnl_usd, true) : fmtUnknown("UNKNOWN");
+      const realizedSub = hasRealized ? "Reconciled closed lots" : "— (Unreconciled)";
+      const liveDdSub = hasLiveDd ? `Live DD: -${Number(sc.live_dd_pct).toFixed(2)}%` : "Live DD: UNKNOWN (Unreconciled)";
       document.getElementById("sleeve-score-kpis").innerHTML = [
         ["Walk-Forward Return", `<span class="${wfCls}">${fmtPct(sc.wf_return_pct)}</span>`, `${fmtMoney(sc.wf_pnl_usd, true)} on $5k`],
+        ["Lifetime Realized P&amp;L", realizedVal, realizedSub],
         ["Sharpe / Sortino", `${sc.sharpe != null ? sc.sharpe.toFixed(2) : "—"}`, `Sortino ${sc.sortino != null ? sc.sortino.toFixed(2) : "—"}`],
         ["Profit Factor", `${sc.profit_factor != null ? sc.profit_factor.toFixed(2) : "—"}`, `WF NAV ${fmtMoney(sc.wf_nav_usd)}`],
-        ["Max DD vs Kill-Switch", `-${Number(sc.max_dd_pct || 0).toFixed(2)}%`, `Kill-switch: -${sc.kill_switch_dd_pct || 10}%`],
-        ["Actual Slippage", sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : "—", sc.net_friction_cushion_bps != null ? `Cushion +${Number(sc.net_friction_cushion_bps).toFixed(2)} bps` : "Modeled 25 bps/side"]
+        ["Max DD vs Kill-Switch", `-${Number(sc.max_dd_pct || 0).toFixed(2)}%`, `KS -${sc.kill_switch_dd_pct || 10}% • ${liveDdSub}`],
+        ["Actual Slippage", hasSlip ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)} bps` : fmtUnknown("UNKNOWN"), hasSlip && sc.net_friction_cushion_bps != null ? `Cushion ${sc.net_friction_cushion_bps >= 0 ? "+" : ""}${Number(sc.net_friction_cushion_bps).toFixed(2)} bps` : "— (Unreconciled)"]
       ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value" style="font-size:1.25rem;">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
 
       const gateEl = document.getElementById("sleeve-gate-panel");
@@ -1836,10 +1847,13 @@
 
       el.innerHTML = ma.engines.map((e) => {
         const cardCls = e.id === "commodities" ? "comm" : e.id === "crypto" ? "crypto" : "";
-        const ddVal = Number(e.dd_pct_for_bar ?? e.live_dd_pct ?? 0);
+        const ddRaw = e.dd_pct_for_bar ?? e.live_dd_pct;
+        const ddKnown = ddRaw != null && Number.isFinite(Number(ddRaw));
+        const ddVal = ddKnown ? Number(ddRaw) : 0;
         const ddLimit = Number(e.kill_switch_dd_pct || 10);
-        const ddRatio = Math.min(100, (ddVal / ddLimit) * 100);
+        const ddRatio = ddKnown ? Math.min(100, (ddVal / ddLimit) * 100) : 0;
         const ddTone = ddRatio >= 85 ? "crit" : ddRatio >= 55 ? "warn" : "ok";
+        const ddText = ddKnown ? `-${ddVal.toFixed(2)}% / -${ddLimit.toFixed(0)}%` : `UNKNOWN / -${ddLimit.toFixed(0)}%`;
         const btRetCls = (e.backtest_return_pct ?? 0) >= 0 ? "pos" : "neg";
         const liveRetCls = (e.live_pnl_usd ?? 0) > 0 ? "pos" : (e.live_pnl_usd ?? 0) < 0 ? "neg" : "";
 
@@ -1909,7 +1923,7 @@
           </div>
 
           <div class="meter-block">
-            <div class="meter-label"><span>${esc(e.dd_basis_label || "Drawdown")} vs Kill-Switch</span><span class="mono">-${ddVal.toFixed(2)}% / -${ddLimit.toFixed(0)}%</span></div>
+            <div class="meter-label"><span>${esc(e.dd_basis_label || "Drawdown")} vs Kill-Switch</span><span class="mono">${ddText}</span></div>
             <div class="meter-track"><div class="meter-fill ${ddTone}" style="width:${ddRatio.toFixed(1)}%"></div></div>
           </div>
 
@@ -2353,7 +2367,7 @@
             <td class="num ${wfCls2}">${fmtPct(sc.wf_return_pct)}</td>
             <td class="num">-${Number(sc.max_dd_pct || 0).toFixed(2)}% / -${sc.kill_switch_dd_pct || 10}%</td>
             <td class="num">${sc.sharpe != null ? sc.sharpe.toFixed(2) : "—"} / ${sc.sortino != null ? sc.sortino.toFixed(2) : "—"}</td>
-            <td class="num">${sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)}` : "—"}</td>
+            <td class="num">${(sc.audited_fills_count || 0) > 0 && sc.slippage_bps != null ? `${sc.slippage_bps >= 0 ? "+" : ""}${Number(sc.slippage_bps).toFixed(2)}` : fmtUnknown("UNKNOWN")}</td>
             <td><button class="btn" type="button" data-pnl-open="${esc(sid)}" style="padding:4px 9px;font-size:0.72rem;">Open →</button></td>
           </tr>`;
         }).join("");
@@ -2362,19 +2376,24 @@
         );
       }
 
-      // Modeled-vs-Actual Alpaca Paper Slippage
+      // Modeled-vs-Actual Alpaca Paper Slippage (strict UNKNOWN policy when unreconciled)
       const sl = DATA.multi_asset?.slippage_summary || { fills: [], matched_count: 0 };
       const slKpis = document.getElementById("pnl-slip-kpis");
       const slBody = document.getElementById("pnl-slip-tbody");
       if (slKpis && slBody) {
-        const vw = Number(sl.vw_slippage_bps || 0);
-        const cushion = Number(sl.net_friction_cushion_bps ?? 25);
-        const totUsd = Number(sl.total_slippage_usd || 0);
+        const hasMatched = (sl.matched_count || 0) > 0 && sl.vw_slippage_bps != null && Number.isFinite(Number(sl.vw_slippage_bps));
+        const vwVal = hasMatched ? Number(sl.vw_slippage_bps) : null;
+        const cushionVal = hasMatched && sl.net_friction_cushion_bps != null ? Number(sl.net_friction_cushion_bps) : null;
+        const totUsdVal = hasMatched && sl.total_slippage_usd != null ? Number(sl.total_slippage_usd) : null;
+        const umCnt = Number(sl.unmatched_modeled_count || 0);
+        const uaCnt = Number(sl.unmatched_actual_count || 0);
+        const recStatus = String(sl.reconciliation_status || "UNKNOWN");
         slKpis.innerHTML = [
-          ["Filled Orders Audited", sl.matched_count || 0, `Total Notional ${fmtMoney(sl.total_notional || 0)}`],
-          ["VW Slippage (bps)", `<span class="${vw <= 0 ? "pos" : vw <= 25 ? "warn-text" : "neg"}">${vw >= 0 ? "+" : ""}${vw.toFixed(2)} bps</span>`, "+ = adverse, − = improvement"],
-          ["Total Slippage ($)", `<span class="${totUsd <= 0 ? "pos" : "neg"}">${fmtMoney(totUsd, true)}</span>`, "vs modeled reference open/close"],
-          ["Friction Cushion", `<span class="${cushion >= 0 ? "pos" : "neg"}">${cushion >= 0 ? "+" : ""}${cushion.toFixed(2)} bps</span>`, `Modeled fee ${(sl.modeled_fee_bps ?? 25).toFixed(0)} bps/side`]
+          ["Filled Orders Audited", sl.matched_count || 0, hasMatched ? `Total Notional ${fmtMoney(sl.total_notional || 0)}` : "— (Unreconciled)"],
+          ["VW Slippage (bps)", vwVal != null ? `<span class="${vwVal <= 0 ? "pos" : vwVal <= 25 ? "warn-text" : "neg"}">${vwVal >= 0 ? "+" : ""}${vwVal.toFixed(2)} bps</span>` : fmtUnknown("UNKNOWN"), vwVal != null ? "+ = adverse, − = improvement" : "— (Unreconciled)"],
+          ["Total Slippage ($)", totUsdVal != null ? `<span class="${totUsdVal <= 0 ? "pos" : "neg"}">${fmtMoney(totUsdVal, true)}</span>` : fmtUnknown("UNKNOWN"), totUsdVal != null ? "vs modeled reference open/close" : "— (Unreconciled)"],
+          ["Friction Cushion", cushionVal != null ? `<span class="${cushionVal >= 0 ? "pos" : "neg"}">${cushionVal >= 0 ? "+" : ""}${cushionVal.toFixed(2)} bps</span>` : fmtUnknown("UNKNOWN"), cushionVal != null ? `Modeled fee ${(sl.modeled_fee_bps ?? 25).toFixed(0)} bps/side` : "— (Unreconciled)"],
+          ["Unmatched Orders", umCnt + uaCnt, `Modeled: ${umCnt} • Broker: ${uaCnt} (${esc(recStatus)})`]
         ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
         document.getElementById("pnl-slip-sub").textContent = sl.modeled_reference_note || "Modeled-vs-actual Alpaca Paper fill slippage.";
         slBody.innerHTML = (sl.fills || []).length
@@ -2386,10 +2405,10 @@
               <td class="num">${fmtMoney(f.modeled_price)}</td>
               <td class="num">${fmtMoney(f.actual_price)}</td>
               <td class="num ${f.slippage_bps <= 0 ? "pos" : "neg"}">${f.slippage_bps >= 0 ? "+" : ""}${Number(f.slippage_bps).toFixed(2)}</td>
-              <td class="num ${(f.slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(f.slippage_usd || 0, true)}</td>
+              <td class="num ${(f.slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(f.slippage_usd, true)}</td>
               <td class="num ${f.vs_modeled_fee_bps <= 0 ? "pos" : "neg"}">${f.vs_modeled_fee_bps >= 0 ? "+" : ""}${Number(f.vs_modeled_fee_bps).toFixed(2)}</td>
             </tr>`).join("")
-          : `<tr><td colspan="9" style="text-align:center;color:var(--muted);">No filled Alpaca Paper orders matched yet.</td></tr>`;
+          : `<tr><td colspan="9" style="text-align:center;color:var(--muted);">UNKNOWN — (Unreconciled): No filled Alpaca Paper orders matched yet.</td></tr>`;
       }
     }
 
@@ -2405,13 +2424,14 @@
       const sl = DATA.multi_asset?.slippage_summary;
       const strip = document.getElementById("ledger-slip-strip");
       if (strip) {
-        if (sl && sl.matched_count > 0) {
+        if (sl && sl.matched_count > 0 && sl.vw_slippage_bps != null && Number.isFinite(Number(sl.vw_slippage_bps))) {
           strip.innerHTML = `<strong>Alpaca Paper Slippage Audit (${sl.matched_count} filled):</strong> ` +
             `<span class="mono ${sl.vw_slippage_bps <= 0 ? "pos" : "warn-text"}">VW ${sl.vw_slippage_bps >= 0 ? "+" : ""}${Number(sl.vw_slippage_bps).toFixed(2)} bps</span> • ` +
-            `<span class="mono ${(sl.total_slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(sl.total_slippage_usd || 0, true)} USD</span> • ` +
-            `<span class="mono ${sl.net_friction_cushion_bps >= 0 ? "pos" : "neg"}">Cushion ${sl.net_friction_cushion_bps >= 0 ? "+" : ""}${Number(sl.net_friction_cushion_bps).toFixed(2)} bps vs 25 bps fee</span>`;
+            `<span class="mono ${(sl.total_slippage_usd || 0) <= 0 ? "pos" : "neg"}">${fmtMoney(sl.total_slippage_usd, true)} USD</span> • ` +
+            `<span class="mono ${sl.net_friction_cushion_bps >= 0 ? "pos" : "neg"}">Cushion ${sl.net_friction_cushion_bps >= 0 ? "+" : ""}${Number(sl.net_friction_cushion_bps).toFixed(2)} bps vs 25 bps fee</span> • ` +
+            `<span class="mono">Unmatched: ${sl.unmatched_modeled_count ?? 0} modeled / ${sl.unmatched_actual_count ?? 0} broker [${esc(sl.reconciliation_status || "RECONCILED")}]</span>`;
         } else {
-          strip.innerHTML = `<strong>Alpaca Paper Slippage Audit:</strong> <span style="color:var(--muted);">Awaiting filled Alpaca Paper orders.</span>`;
+          strip.innerHTML = `<strong>Alpaca Paper Slippage Audit:</strong> <span class="mono warn-text">UNKNOWN — (Unreconciled)</span> • Unmatched Modeled: ${sl?.unmatched_modeled_count ?? 0} • Unmatched Broker: ${sl?.unmatched_actual_count ?? 0}`;
         }
       }
       renderLedgerTable();
